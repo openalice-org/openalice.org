@@ -14,7 +14,7 @@ The 1:52 walkthrough is a 1600-pixel-wide H.264/AAC MP4 with fast-start metadata
 
 Share this chapter at `https://openalice.org/lab/researcher-list-2026-11-29/`. Its static Open Graph description is the chapter's one-line caption. The page shows the same prototype and recording, with Current selected by default, and links back to the full diary. The existing fragment link still works, but fragments are not sent in HTTP requests and cannot select chapter-specific preview metadata. Messaging apps control preview rendering and caching; existing messages may retain their earlier preview.
 
-After editing this chapter's diary presentation, regenerate its share page with `python3 lab/build_chapter.py researcher-list-2026-11-29`. For a future chapter, use its article ID and link its heading to the generated path. The generator reuses the diary layout, caption and frozen asset URLs; it does not copy or modify snapshot assets. Do not replace this page with a redirect or metadata added only by JavaScript: the description must be present in the initial HTML response.
+After editing this chapter's diary presentation, regenerate its share page with `python3 lab/build_chapter.py researcher-list-2026-11-29`. For a future chapter, use its article ID. Diary headings link to their own fragment on the diary page; the generated chapter URL is available separately for sharing. The generator reuses the diary layout, caption and frozen asset URLs; it does not copy or modify snapshot assets. Do not replace this page with a redirect or metadata added only by JavaScript: the description must be present in the initial HTML response.
 
 Explore a researcher in place, then follow collaborators through the list and back.
 
