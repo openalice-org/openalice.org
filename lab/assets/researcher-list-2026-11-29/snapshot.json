@@ -1,7 +1,7 @@
 {
   "date": "2026-11-29",
   "status": "frozen",
-  "revision": 2,
-  "source_manifest_sha256": "a4acec90084e46ba6011fe7029f706d737864dfeaf0b3d09d6c4c8458abfa5e8",
+  "revision": 3,
+  "source_manifest_sha256": "c645beeb6027c1d6bca828f77a783c34ad6e07553275ed0a5dcf39e36d64593b",
   "baseline_commit": "4980e70a7c1f33d4e4c5173b1df80709d0c6e4b4"
 }
