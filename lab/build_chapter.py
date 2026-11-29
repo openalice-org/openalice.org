@@ -12,20 +12,21 @@ def build_chapter(slug):
         raise ValueError("Use an existing chapter ID as the slug")
     lab = Path(__file__).resolve().parent
     diary = (lab / "index.html").read_text()
-    articles = re.findall(r'  <article id="([^"]+)">.*?  </article>', diary, re.S)
+    articles = re.findall(r'  <article id="([^"]+)"[^>]*>.*?  </article>', diary, re.S)
     if articles.count(slug) != 1:
         raise ValueError(f"Expected exactly one chapter named {slug}")
-    article = re.search(r'  <article id="' + re.escape(slug) + r'">.*?  </article>', diary, re.S).group()
+    article = re.search(r'  <article id="' + re.escape(slug) + r'"[^>]*>.*?  </article>', diary, re.S).group()
 
     def text(pattern):
         match = re.search(pattern, article, re.S)
         if not match:
-            raise ValueError("Chapter must have a date and one-line caption")
+            raise ValueError("Chapter must have a title, date and description")
         return unescape(re.sub(r"<[^>]+>", "", match.group(1))).strip()
 
-    date = text(r'<time\b[^>]*>(.*?)</time>')
-    caption = text(r'<p class="caption">(.*?)</p>')
-    title = f"{date} · Lab diary · OpenAlice"
+    text(r'<time\b[^>]*>(.*?)</time>')  # Validate the date independently of the heading.
+    heading = text(r'<h2\b[^>]*>(.*?)</h2>')
+    caption = text(r'<article\b[^>]*\bdata-description="([^"]*)"')
+    title = f"{heading} · Lab diary · OpenAlice"
     url = f"https://openalice.org/lab/{slug}/"
     metadata = f'''  <base href="/lab/">
   <link rel="canonical" href="{url}">
