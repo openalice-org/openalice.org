@@ -39,6 +39,10 @@
     .media-card:fullscreen .media-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
     .media-card:fullscreen iframe { position: static; width: 100%; height: 100%; transform: none; }
     .source-link { margin: 8px 0 24px; color: var(--muted); font-size: 13px; }
+    .entry-notes { margin-top: 24px; max-width: 960px; font-size: 15px; }
+    .entry-notes summary { cursor: pointer; color: var(--muted); }
+    .entry-notes h3 { margin: 24px 0 12px; font-size: 22px; }
+    .entry-notes li + li { margin-top: 8px; }
     .caption { color: var(--muted); font-size: 14px; margin: 0; }
     footer { border-top: 1px solid var(--line); padding-block: 24px; font-size: 14px; color: var(--muted); }
     @media(max-width: 700px) { header { padding-top: 20px; padding-bottom: 28px; } article { padding-top: 28px; } .entry-media { grid-template-columns: 1fr; gap: 20px; } }
@@ -49,6 +53,51 @@
   <h1><a class="brand" href="../"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
 </header>
 <main>
+  <article id="researcher-list-2026-11-29">
+    <div class="entry-heading">
+      <h2><a href="#researcher-list-2026-11-29"><time datetime="2026-11-29">29 November 2026</time></a></h2>
+      <p class="caption">Explore a researcher in place, then follow collaborators through the list and back.</p>
+      <p class="source-link"><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
+    </div>
+    <div class="entry-media">
+      <section class="media-card" id="prototype-card-2026-11-29" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-2026-11-29" href="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" target="_blank" rel="noopener" aria-label="Expand 29 November prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" title="Researcher list prototype: Current and Sketch, 29 November" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section class="media-card" id="video-card-2026-11-29" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-2026-11-29" href="assets/researcher-list-walkthrough-2026-11-29.mp4" target="_blank" rel="noopener" aria-label="Expand 29 November walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <video controls playsinline preload="metadata" poster="assets/researcher-list-poster-2026-11-29.jpg" aria-label="Researcher list walkthrough, 29 November">
+            <source src="assets/researcher-list-walkthrough-2026-11-29.mp4" type="video/mp4">
+            <a href="assets/researcher-list-walkthrough-2026-11-29.mp4">Download the walkthrough</a>
+          </video>
+        </div>
+      </section>
+    </div>
+    <details class="entry-notes">
+      <summary>Design choices and Miguel’s homework</summary>
+      <p>A frozen proposal for discussion. Current preserves the existing list and opens by default; Sketch explores the full researcher view directly within a row.</p>
+      <h3>Design choices</h3>
+      <ul>
+        <li><strong>Stay in the list.</strong> Open the full view in one step, bring the selected name below the column headings, and retain its position when closing.</li>
+        <li><strong>Stage the motion.</strong> Let the row open first, then grow the tree and its ground from the first year. Year hover brings the matching papers forward; title hover connects reading to the map.</li>
+        <li><strong>Keep reading calm.</strong> Most cited, Most recent, Top collaborators and Topics share a stable area beneath the time control. The tree fills the right column. Domain colours and the annual trajectory remain optional.</li>
+        <li><strong>Follow collaborators.</strong> Quiet Alex/Alice links appear on hover or keyboard focus, and remain visible on touch. Alice stays in the same tab and list view; Back restores the person, reading choice and scroll position.</li>
+        <li><strong>Keep provenance clear.</strong> OpenAlex metrics and topics are distinct from Alice’s interpretation. The trajectory connects annual highlights, not citation relationships.</li>
+      </ul>
+      <h3>Miguel’s homework</h3>
+      <ol>
+        <li>Replace the five-topic mock with verified OpenAlex author-topic JSON, including counts, ordering, real IDs and retrieval dates. Keep the mock label until the data is verified.</li>
+        <li>Define collaborator coverage and supply enough ranked candidates, including collaborators outside Alice when available. Show Alice only for IDs in the full dataset; keep Alex for everyone.</li>
+        <li>Reconcile paper records and summary totals: Kersti currently has 112 distinct paper records but 111 reported corpus works. Keep ranking rules explicit.</li>
+        <li>Integrate real application routes and test Back/Forward, Safari, keyboard, touch, narrow layouts and reduced motion. Review proposed visual and behavioural changes together before releasing them to the live app.</li>
+      </ol>
+      <p><a href="https://github.com/openalice-org/inner-workings/blob/main/lab/2026-11-29-researcher-list/DESIGN.md" target="_blank" rel="noopener">Detailed design and data handoff ↗</a></p>
+    </details>
+  </article>
+
   <article id="researcher-view-2026-11-28">
     <div class="entry-heading">
       <h2><a href="#researcher-view-2026-11-28"><time datetime="2026-11-28">28 November 2026</time></a></h2>

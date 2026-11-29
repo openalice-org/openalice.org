@@ -4,6 +4,14 @@ One unlisted page at `/lab/` holds dated entries, newest first. The public site 
 
 Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use the date as each chapter’s heading, without a separate title. Add future entries at the top of `index.html`, with stable date-based anchors; the page also sorts entries by their machine-readable dates, newest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
 
+## 29 November 2026 — Researcher list
+
+Explore a researcher in place, then follow collaborators through the list and back.
+
+The frozen comparison under `assets/researcher-list-2026-11-29/` opens Current by default. Current is the existing list snapshot; Sketch unfolds the full researcher view directly within the row and supports same-tab collaborator navigation with Back/Forward. The chapter includes design choices and Miguel's data/integration handoff. Topics remains a clearly labelled mock for Kersti pending verified OpenAlex JSON.
+
+The 3:17 walkthrough is a 1600-pixel-wide H.264/AAC MP4 with fast-start metadata. The original recording and runnable source/build archive are private release attachments. The recording precedes the final removal of the extra “show all” line. Build command: `npm run build -- --base ./`. The 22 and 28 November assets and article blocks are unchanged; no live-app source is altered.
+
 ## 28 November 2026 — Researcher view
 
 The static comparison under `assets/researcher-view-2026-11-28/` opens Current by default and offers Sketch as a second tab. Current preserves application revision `4980e70a7c1f33d4e4c5173b1df80709d0c6e4b4`, with only a researcher deep link and relative asset paths added. Sketch uses the dataset's UMAP topic positions and an optional chronological line through each year's most-cited paper. Neither the current application nor the earlier diary snapshot is replaced.
