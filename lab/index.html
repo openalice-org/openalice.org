@@ -22,6 +22,7 @@
     article { padding-block: 44px 64px; }
     article + article { border-top: 1px dashed var(--line); }
     h2 { font-size: clamp(24px, 2.5vw, 30px); margin: 8px 0 10px; }
+    .entry-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .entry-heading h2 a { text-decoration: none; }
     .entry-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
@@ -38,8 +39,6 @@
     .media-card:fullscreen { width: 100%; height: 100%; border: 0; border-radius: 0; display: flex; flex-direction: column; }
     .media-card:fullscreen .media-stage { flex: 1; min-height: 0; aspect-ratio: auto; }
     .media-card:fullscreen iframe { position: static; width: 100%; height: 100%; transform: none; }
-    .source-link { margin: 8px 0 24px; color: var(--muted); font-size: 13px; }
-    .caption { color: var(--muted); font-size: 14px; margin: 0; }
     footer { border-top: 1px solid var(--line); padding-block: 24px; font-size: 14px; color: var(--muted); }
     @media(max-width: 700px) { header { padding-top: 20px; padding-bottom: 28px; } article { padding-top: 28px; } .entry-media { grid-template-columns: 1fr; gap: 20px; } }
   </style>
@@ -49,11 +48,10 @@
   <h1><a class="brand" href="../"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
 </header>
 <main>
-  <article id="researcher-list-2026-11-29">
+  <article id="researcher-list-2026-11-29" data-description="Explore a researcher in place, then follow collaborators through the list and back.">
     <div class="entry-heading">
-      <h2><a href="researcher-list-2026-11-29/"><time datetime="2026-11-29">29 November 2026</time></a></h2>
-      <p class="caption">Explore a researcher in place, then follow collaborators through the list and back.</p>
-      <p class="source-link"><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
+      <h2><a href="researcher-list-2026-11-29/">Single researcher in list view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card-2026-11-29" aria-label="Interactive prototype">
@@ -74,11 +72,10 @@
     </div>
   </article>
 
-  <article id="researcher-view-2026-11-28">
+  <article id="researcher-view-2026-11-28" data-description="A quieter researcher view, using the topic map. The optional trajectory connects each year’s most-cited paper.">
     <div class="entry-heading">
-      <h2><a href="#researcher-view-2026-11-28"><time datetime="2026-11-28">28 November 2026</time></a></h2>
-      <p class="caption">A quieter researcher view, using the topic map. The optional trajectory connects each year’s most-cited paper.</p>
-      <p class="source-link"><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-28-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <h2><a href="#researcher-view-2026-11-28">Single researcher in modal view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-28">28 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-28-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card-2026-11-28" aria-label="Interactive prototype">
@@ -99,11 +96,10 @@
     </div>
   </article>
 
-  <article id="researcher-view-2026-11-22">
+  <article id="researcher-view-2026-11-22" data-description="Embedding positions in this sketch are simulated from paper titles.">
     <div class="entry-heading">
-      <h2><a href="#researcher-view-2026-11-22"><time datetime="2026-11-22">22 November 2026</time></a></h2>
-      <p class="caption">Embedding positions in this sketch are simulated from paper titles.</p>
-      <p class="source-link"><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-22-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <h2><a href="#researcher-view-2026-11-22">Adding vector space to single researcher view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-22">22 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-22-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card" aria-label="Interactive prototype">
@@ -126,7 +122,8 @@
 </main>
 <footer>OpenAlice · Lab diary</footer>
 <script>
-  // Keep the latest chapter first, including when new entries are added below older ones.
+  // Keep the latest date first. Chapters on the same date retain their authored order;
+  // distinct chapter IDs and titles allow multiple entries per day.
   const diary = document.querySelector('main');
   const entries = [...diary.querySelectorAll(':scope > article')];
   entries.sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
