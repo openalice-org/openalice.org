@@ -6,6 +6,10 @@ Each entry pairs a frozen interactive snapshot on the left with a walkthrough on
 
 ## 29 November 2026 — Researcher list
 
+Share this chapter at `https://openalice.org/lab/researcher-list-2026-11-29/`. Its static Open Graph description is the chapter's one-line caption. The page shows the same prototype and recording, with Current selected by default, and links back to the full diary. The existing fragment link still works, but fragments are not sent in HTTP requests and cannot select chapter-specific preview metadata. Messaging apps control preview rendering and caching; existing messages may retain their earlier preview.
+
+After editing this chapter's diary presentation, regenerate its share page with `python3 lab/build_chapter.py researcher-list-2026-11-29`. For a future chapter, use its article ID and link its date heading to the generated path. The generator reuses the diary layout, caption and frozen asset URLs; it does not copy or modify snapshot assets. Do not replace this page with a redirect or metadata added only by JavaScript: the description must be present in the initial HTML response.
+
 Explore a researcher in place, then follow collaborators through the list and back.
 
 The frozen comparison under `assets/researcher-list-2026-11-29/` opens Current by default. Current is the existing list snapshot; Sketch unfolds the full researcher view directly within the row and supports same-tab collaborator navigation with Back/Forward. Design choices and the data/integration handoff remain in the private archive behind the source-code link; the public chapter keeps the prototype and recording in focus. Topics remains a clearly labelled mock for Kersti pending verified OpenAlex JSON.
