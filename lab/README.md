@@ -8,7 +8,7 @@ Each entry pairs a frozen interactive snapshot on the left with a walkthrough on
 
 Explore a researcher in place, then follow collaborators through the list and back.
 
-The frozen comparison under `assets/researcher-list-2026-11-29/` opens Current by default. Current is the existing list snapshot; Sketch unfolds the full researcher view directly within the row and supports same-tab collaborator navigation with Back/Forward. The chapter includes design choices and Miguel's data/integration handoff. Topics remains a clearly labelled mock for Kersti pending verified OpenAlex JSON.
+The frozen comparison under `assets/researcher-list-2026-11-29/` opens Current by default. Current is the existing list snapshot; Sketch unfolds the full researcher view directly within the row and supports same-tab collaborator navigation with Back/Forward. Design choices and the data/integration handoff remain in the private archive behind the source-code link; the public chapter keeps the prototype and recording in focus. Topics remains a clearly labelled mock for Kersti pending verified OpenAlex JSON.
 
 The 3:17 walkthrough is a 1600-pixel-wide H.264/AAC MP4 with fast-start metadata. The original recording and runnable source/build archive are private release attachments. The recording precedes the final removal of the extra “show all” line and the unified paper/year pop with soft glow and corrected overlap. Build command: `npm run build -- --base ./`. The 22 and 28 November assets and article blocks are unchanged; no live-app source is altered.
 
