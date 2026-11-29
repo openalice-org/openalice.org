@@ -2,13 +2,19 @@
 
 One unlisted page at `/lab/` holds dated entries, newest first. The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
 
-Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use the date as each chapter’s heading, without a separate title. Add future entries at the top of `index.html`, with stable date-based anchors; the page also sorts entries by their machine-readable dates, newest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their machine-readable dates, newest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+
+## 29 November 2026 — Cleaner landing page
+
+Share this chapter at `https://openalice.org/lab/cleaner-landing-page-2026-11-29/`. Current opens first; Sketch explores a brief arrival, domain totals, People/Papers selection and animated eight-country rankings. Source data and country outlines are preserved; the Norway marker is repositioned just north of Oslo.
+
+The 1:52 walkthrough is a 1600-pixel-wide H.264/AAC MP4 with fast-start metadata. Source, a runnable build, original recording and design/integration notes are retained with the source-code link. Build command: `npm run build -- --base ./`. Earlier chapter articles and snapshot files are unchanged; no live-app code is altered.
 
 ## 29 November 2026 — Researcher list
 
 Share this chapter at `https://openalice.org/lab/researcher-list-2026-11-29/`. Its static Open Graph description is the chapter's one-line caption. The page shows the same prototype and recording, with Current selected by default, and links back to the full diary. The existing fragment link still works, but fragments are not sent in HTTP requests and cannot select chapter-specific preview metadata. Messaging apps control preview rendering and caching; existing messages may retain their earlier preview.
 
-After editing this chapter's diary presentation, regenerate its share page with `python3 lab/build_chapter.py researcher-list-2026-11-29`. For a future chapter, use its article ID and link its date heading to the generated path. The generator reuses the diary layout, caption and frozen asset URLs; it does not copy or modify snapshot assets. Do not replace this page with a redirect or metadata added only by JavaScript: the description must be present in the initial HTML response.
+After editing this chapter's diary presentation, regenerate its share page with `python3 lab/build_chapter.py researcher-list-2026-11-29`. For a future chapter, use its article ID and link its heading to the generated path. The generator reuses the diary layout, caption and frozen asset URLs; it does not copy or modify snapshot assets. Do not replace this page with a redirect or metadata added only by JavaScript: the description must be present in the initial HTML response.
 
 Explore a researcher in place, then follow collaborators through the list and back.
 
