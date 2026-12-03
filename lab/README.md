@@ -4,6 +4,12 @@ One unlisted page at `/lab/` holds dated entries, newest first. The public site 
 
 Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their machine-readable dates, newest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
 
+## 3 December 2026 — Calmer death star
+
+Share this chapter at `https://openalice.org/lab/calmer-death-star-2026-12-03/`. Current opens first. Sketch keeps the discipline mosaic while exploring quieter labels, country-to-university navigation, animated lists and a staged, raised researcher focus. The meaning of block area and sampled colours remains an explicit design/data question in the archive notes.
+
+The 4:19 walkthrough is a 1600-pixel-wide, 30fps H.264/AAC MP4 with fast-start metadata. Source, portable build, exact baseline and original recording are retained with the source-code link. Baseline: `e72263d0f968808434d2f4411e1b50c061615475`. Build command: `npm run build -- --base ./`. Earlier chapters and snapshots remain unchanged; this publication does not change the live application.
+
 ## 2 December 2026 — Calmer country view
 
 Share this chapter at `https://openalice.org/lab/calmer-country-view-2026-12-02/`. Current opens first. Sketch explores Sweden with institution logos outside the country, coordinated arrivals and leader lines, outward-facing information cards and full domain rankings. Country points and research data are unchanged.
