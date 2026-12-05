@@ -54,6 +54,15 @@
     .issue-sync { margin-bottom: 0; }
     .issue-refresh { border: 0; padding: 0; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     .issue-refresh:disabled { opacity: .6; cursor: wait; }
+    .issue-overview { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .issue-overview summary { cursor: pointer; font-size: 15px; width: fit-content; }
+    .issue-overview summary:focus-visible { outline: 3px solid #42648b; outline-offset: 5px; }
+    .overview-status { margin-left: 12px; color: var(--muted); font-size: 12px; }
+    .issue-overview-body { padding-top: 4px; }
+    .issue-overview-group { padding-top: 16px; border-top: 1px dashed var(--line); }
+    .issue-overview-group h3 { font-family: inherit; font-size: 14px; font-weight: 500; }
+    .issue-overview-group .chapter-status { margin: 4px 0 8px; font-size: 12px; }
+    .issue-overview-group .chapter-superseded { margin: 4px 0 8px; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -75,6 +84,59 @@
 <body>
 <header>
   <h1><a class="brand" href="/lab/"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
+  <!-- issue-overview:start -->
+  <details class="issue-overview">
+    <summary>Issues by chapter <span class="overview-status" aria-live="polite">7 linked issues · status not checked</span></summary>
+    <div class="issue-overview-body">
+      <p class="issue-sync">Open and closed issues, read from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#calmer-death-star-2026-12-03">6. Calmer death star</a></h3>
+        <p class="chapter-status" aria-live="polite">4 linked issues · status not checked</p>
+
+        <ul>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/22"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not checked</span></li>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/23"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not checked</span></li>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/24"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not checked</span></li>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/21"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">Not checked</span></li>
+</ul>
+      </section>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#calmer-country-view-2026-12-02">5. Calmer country view</a></h3>
+        <p class="chapter-status" aria-live="polite">No linked issues</p>
+
+
+      </section>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#cleaner-landing-page-2026-11-29">4. Cleaner landing page</a></h3>
+        <p class="chapter-status" aria-live="polite">3 linked issues · status not checked</p>
+
+        <ul>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/25"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/25">#25 · A calmer arrival and accessible country selection</a><span class="issue-state">Not checked</span></li>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/26"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/26">#26 · Domain exploration and People/Papers rankings</a><span class="issue-state">Not checked</span></li>
+<li data-issue="https://github.com/openalice-org/open-alice/issues/27"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/27">#27 · Ranking and period-change animations</a><span class="issue-state">Not checked</span></li>
+</ul>
+      </section>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#researcher-list-2026-11-29">3. Single researcher in list view</a></h3>
+        <p class="chapter-status" aria-live="polite">No linked issues</p>
+
+
+      </section>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#researcher-view-2026-11-28">2. Single researcher in modal view</a></h3>
+        <p class="chapter-status" aria-live="polite">No linked issues</p>
+
+
+      </section>
+      <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#researcher-view-2026-11-22">1. Adding vector space to single researcher view</a></h3>
+        <p class="chapter-status" aria-live="polite">No linked issues</p>
+
+
+      </section>
+    </div>
+  </details>
+  <!-- issue-overview:end -->
 </header>
 <main>
   <article id="researcher-view-2026-11-28" data-chapter="2" data-description="A quieter researcher view, using the topic map. The optional trajectory connects each year’s most-cited paper.">
