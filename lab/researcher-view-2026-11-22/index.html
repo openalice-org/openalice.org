@@ -104,10 +104,10 @@
 </main>
 <footer><a href="/lab/#researcher-view-2026-11-22">Back to lab diary</a> · OpenAlice</footer>
 <script>
-  // Stable chapter numbers preserve the reading order, including same-day entries.
+  // Show the newest chapter first while keeping its permanent chapter number.
   const diary = document.querySelector('main');
   const entries = [...diary.querySelectorAll(':scope > article')];
-  entries.sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
+  entries.sort((a, b) => Number(b.dataset.chapter) - Number(a.dataset.chapter));
   diary.append(...entries);
 
   // Keep the frozen desktop layout legible as a miniature, without changing its assets.

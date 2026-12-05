@@ -1,8 +1,8 @@
 # Lab diary
 
-One unlisted page at `/lab/` holds dated entries, in ascending chapter order. The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
+One unlisted page at `/lab/` holds dated entries, newest first (descending chapter number). The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
 
-Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the end of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers, highest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
 
 ## Chapter numbers and status
 
