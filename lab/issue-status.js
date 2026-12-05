@@ -1,0 +1,88 @@
+const CACHE_MS = 5 * 60 * 1000;
+
+export function issueEndpoint(url) {
+  const match = /^https:\/\/github\.com\/([\w.-]+)\/([\w.-]+)\/issues\/(\d+)$/.exec(url);
+  if (!match) throw new Error('Invalid GitHub issue URL');
+  return `https://api.github.com/repos/${match[1]}/${match[2]}/issues/${match[3]}`;
+}
+
+export async function readIssue(url, { fetcher = fetch, storage = null, now = Date.now(), force = false } = {}) {
+  const endpoint = issueEndpoint(url);
+  const key = `lab-issue:${url}`;
+  let cached = null;
+  try {
+    const value = JSON.parse(storage?.getItem(key) || 'null');
+    if (value && ['open', 'closed'].includes(value.state) && Number.isFinite(value.checkedAt) && value.checkedAt <= now) cached = value;
+  } catch { /* Storage is optional, including when blocked by the browser. */ }
+  if (!force && cached && now - cached.checkedAt < CACHE_MS) return { ...cached, stale: false };
+
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 8000);
+  try {
+    const response = await fetcher(endpoint, {
+      method: 'GET', credentials: 'omit', referrerPolicy: 'no-referrer',
+      headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal,
+    });
+    if (!response.ok) throw new Error('GitHub unavailable');
+    const data = await response.json();
+    if (!['open', 'closed'].includes(data.state) || data.html_url !== url || data.pull_request) throw new Error('Invalid issue response');
+    const result = { state: data.state, reason: data.state_reason || null, checkedAt: now };
+    try { storage?.setItem(key, JSON.stringify(result)); } catch { /* Read-only display works without a cache. */ }
+    return { ...result, stale: false };
+  } catch {
+    return cached ? { ...cached, stale: true } : { state: 'unknown', checkedAt: null, stale: true };
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
+export function issueSummary(results) {
+  if (!results.length) return 'No linked issues';
+  const unknown = results.filter(r => r.state === 'unknown').length;
+  const open = results.filter(r => r.state === 'open').length;
+  const closed = results.filter(r => r.state === 'closed').length;
+  const parts = [];
+  if (open) parts.push(`${open} open`);
+  if (closed) parts.push(`${closed} closed`);
+  if (unknown) parts.push(`${unknown} unavailable`);
+  const stale = results.some(r => r.stale && r.state !== 'unknown');
+  return `${parts.join(' · ')}${stale ? ' · saved status; refresh unavailable' : ''}`;
+}
+
+function displayIssue(row, result) {
+  const box = row.querySelector('.issue-check');
+  box.dataset.state = result.state;
+  box.textContent = result.state === 'closed' ? '✓' : result.state === 'open' ? '' : '−';
+  let label = result.state === 'unknown' ? 'Status unavailable' : result.state === 'closed' ? 'Closed' : 'Open';
+  if (result.state === 'closed' && result.reason === 'not_planned') label = 'Closed · not planned';
+  if (result.stale && result.checkedAt) label += ' · saved status';
+  box.setAttribute('aria-label', label);
+  row.querySelector('.issue-state').textContent = label;
+  if (result.checkedAt) row.title = `Checked ${new Date(result.checkedAt).toLocaleString()}`;
+}
+
+export async function refreshChapter(article, force = false, storage = null) {
+  const rows = [...article.querySelectorAll('[data-issue]')];
+  const button = article.querySelector('.issue-refresh');
+  if (!rows.length || button?.disabled) return;
+  if (button) button.disabled = true;
+  const results = await Promise.all(rows.map(row => readIssue(row.dataset.issue, { storage, force })));
+  rows.forEach((row, i) => displayIssue(row, results[i]));
+  article.querySelector('.chapter-status').textContent = issueSummary(results);
+  if (button) button.disabled = false;
+}
+
+if (typeof document !== 'undefined') {
+  let storage = null;
+  try { storage = window.sessionStorage; } catch { /* Private browsing may disable storage. */ }
+  for (const article of document.querySelectorAll('article[data-chapter]')) {
+    // Supersession is an editorial decision, independent of issue completion.
+    // Keep its explicit link in the HTML so it also works without JavaScript.
+    const button = article.querySelector('.issue-refresh');
+    if (button) {
+      button.hidden = false;
+      button.addEventListener('click', () => refreshChapter(article, true, storage));
+      refreshChapter(article, false, storage);
+    }
+  }
+}

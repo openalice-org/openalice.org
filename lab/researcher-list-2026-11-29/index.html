@@ -4,25 +4,26 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Single researcher in list view · Lab diary · OpenAlice</title>
+  <title>3. Single researcher in list view · Lab diary · OpenAlice</title>
   <base href="/lab/">
   <link rel="canonical" href="https://openalice.org/lab/researcher-list-2026-11-29/">
   <meta name="description" content="Explore a researcher in place, then follow collaborators through the list and back.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="OpenAlice">
-  <meta property="og:title" content="Single researcher in list view · Lab diary · OpenAlice">
+  <meta property="og:title" content="3. Single researcher in list view · Lab diary · OpenAlice">
   <meta property="og:description" content="Explore a researcher in place, then follow collaborators through the list and back.">
   <meta property="og:url" content="https://openalice.org/lab/researcher-list-2026-11-29/">
   <meta property="og:image" content="https://openalice.org/alice.png">
   <meta property="og:image:alt" content="Alice illustration">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Single researcher in list view · Lab diary · OpenAlice">
+  <meta name="twitter:title" content="3. Single researcher in list view · Lab diary · OpenAlice">
   <meta name="twitter:description" content="Explore a researcher in place, then follow collaborators through the list and back.">
   <meta name="twitter:image" content="https://openalice.org/alice.png">
   <link rel="icon" href="../alice.png">
   <style>
     :root { color-scheme: light; --ink: #22241f; --muted: #6a6d65; --line: #dedfd9; }
     * { box-sizing: border-box; }
+    @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
     body { margin: 0; color: var(--ink); background: #fafbf9; font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
     a { color: inherit; text-underline-offset: .2em; }
     a:hover { color: #42648b; }
@@ -33,12 +34,26 @@
     .brand img { width: 60px; height: 60px; }
     h1, h2, h3 { font-family: "Iowan Old Style", Palatino, Georgia, serif; font-weight: 500; line-height: 1.15; }
     header h1 { margin: 0; font: inherit; }
-    article { padding-block: 44px 64px; }
+    article { padding-block: 44px 64px; scroll-margin-top: 24px; }
     article + article { border-top: 1px dashed var(--line); }
     h2 { font-size: clamp(24px, 2.5vw, 30px); margin: 8px 0 10px; }
     .entry-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .entry-heading h2 a { text-decoration: none; }
     .entry-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .entry-issues { margin-top: 24px; font-size: 14px; }
+    .entry-issues h3 { margin: 0 0 8px; font-size: 18px; }
+    .entry-issues ul { margin: 0; padding: 0; list-style: none; }
+    .entry-issues li + li { margin-top: 4px; }
+    .chapter-status { margin: -12px 0 24px; color: var(--muted); font-size: 13px; }
+    .chapter-superseded { margin: -12px 0 24px; font-size: 13px; }
+    .entry-issues li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+    .issue-check { flex: 0 0 16px; width: 16px; height: 16px; border: 1px solid #92958e; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 3px; font: 13px/1 sans-serif; color: var(--muted); }
+    .issue-check[data-state="closed"] { color: #426448; border-color: #69836b; background: #edf2eb; }
+    .issue-check[data-state="unknown"] { border-style: dashed; }
+    .issue-state, .issue-sync { color: var(--muted); font-size: 12px; }
+    .issue-sync { margin-bottom: 0; }
+    .issue-refresh { border: 0; padding: 0; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .issue-refresh:disabled { opacity: .6; cursor: wait; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -62,10 +77,11 @@
   <h1><a class="brand" href="/lab/"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
 </header>
 <main>
-  <article id="researcher-list-2026-11-29" data-description="Explore a researcher in place, then follow collaborators through the list and back.">
+  <article id="researcher-list-2026-11-29" data-chapter="3" data-description="Explore a researcher in place, then follow collaborators through the list and back.">
     <div class="entry-heading">
-      <h2><a href="researcher-list-2026-11-29/">Single researcher in list view</a></h2>
+      <h2><a href="#researcher-list-2026-11-29">3. Single researcher in list view</a></h2>
       <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card-2026-11-29" aria-label="Interactive prototype">
@@ -88,11 +104,10 @@
 </main>
 <footer><a href="/lab/#researcher-list-2026-11-29">Back to lab diary</a> · OpenAlice</footer>
 <script>
-  // Keep the latest date first. Chapters on the same date retain their authored order;
-  // distinct chapter IDs and titles allow multiple entries per day.
+  // Stable chapter numbers preserve the reading order, including same-day entries.
   const diary = document.querySelector('main');
   const entries = [...diary.querySelectorAll(':scope > article')];
-  entries.sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
+  entries.sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
   diary.append(...entries);
 
   // Keep the frozen desktop layout legible as a miniature, without changing its assets.
@@ -134,5 +149,6 @@
     });
   }
 </script>
+<script type="module" src="issue-status.js"></script>
 </body>
 </html>

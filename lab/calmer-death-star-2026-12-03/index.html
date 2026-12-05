@@ -4,19 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Calmer death star · Lab diary · OpenAlice</title>
+  <title>6. Calmer death star · Lab diary · OpenAlice</title>
   <base href="/lab/">
   <link rel="canonical" href="https://openalice.org/lab/calmer-death-star-2026-12-03/">
   <meta name="description" content="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="OpenAlice">
-  <meta property="og:title" content="Calmer death star · Lab diary · OpenAlice">
+  <meta property="og:title" content="6. Calmer death star · Lab diary · OpenAlice">
   <meta property="og:description" content="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
   <meta property="og:url" content="https://openalice.org/lab/calmer-death-star-2026-12-03/">
   <meta property="og:image" content="https://openalice.org/alice.png">
   <meta property="og:image:alt" content="Alice illustration">
   <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Calmer death star · Lab diary · OpenAlice">
+  <meta name="twitter:title" content="6. Calmer death star · Lab diary · OpenAlice">
   <meta name="twitter:description" content="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
   <meta name="twitter:image" content="https://openalice.org/alice.png">
   <link rel="icon" href="../alice.png">
@@ -40,6 +40,20 @@
     .entry-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .entry-heading h2 a { text-decoration: none; }
     .entry-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .entry-issues { margin-top: 24px; font-size: 14px; }
+    .entry-issues h3 { margin: 0 0 8px; font-size: 18px; }
+    .entry-issues ul { margin: 0; padding: 0; list-style: none; }
+    .entry-issues li + li { margin-top: 4px; }
+    .chapter-status { margin: -12px 0 24px; color: var(--muted); font-size: 13px; }
+    .chapter-superseded { margin: -12px 0 24px; font-size: 13px; }
+    .entry-issues li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+    .issue-check { flex: 0 0 16px; width: 16px; height: 16px; border: 1px solid #92958e; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 3px; font: 13px/1 sans-serif; color: var(--muted); }
+    .issue-check[data-state="closed"] { color: #426448; border-color: #69836b; background: #edf2eb; }
+    .issue-check[data-state="unknown"] { border-style: dashed; }
+    .issue-state, .issue-sync { color: var(--muted); font-size: 12px; }
+    .issue-sync { margin-bottom: 0; }
+    .issue-refresh { border: 0; padding: 0; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .issue-refresh:disabled { opacity: .6; cursor: wait; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -63,10 +77,11 @@
   <h1><a class="brand" href="/lab/"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
 </header>
 <main>
-  <article id="calmer-death-star-2026-12-03" data-description="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
+  <article id="calmer-death-star-2026-12-03" data-chapter="6" data-description="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
     <div class="entry-heading">
-      <h2><a href="#calmer-death-star-2026-12-03">Calmer death star</a></h2>
+      <h2><a href="#calmer-death-star-2026-12-03">6. Calmer death star</a></h2>
       <p class="entry-meta"><time class="entry-date" datetime="2026-12-03">3 December 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-12-03-calmer-death-star" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">4 linked issues · status not checked</p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card-calmer-death-star-2026-12-03" aria-label="Interactive prototype">
@@ -85,15 +100,24 @@
         </div>
       </section>
     </div>
+    <nav class="entry-issues" aria-label="Calmer death star issues">
+      <h3>Issues</h3>
+      <ul>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/22"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/23"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/24"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/21"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">Not checked</span></li>
+      </ul>
+      <p class="issue-sync">Read-only status from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
+    </nav>
   </article>
 </main>
 <footer><a href="/lab/#calmer-death-star-2026-12-03">Back to lab diary</a> · OpenAlice</footer>
 <script>
-  // Keep the latest date first. Chapters on the same date retain their authored order;
-  // distinct chapter IDs and titles allow multiple entries per day.
+  // Stable chapter numbers preserve the reading order, including same-day entries.
   const diary = document.querySelector('main');
   const entries = [...diary.querySelectorAll(':scope > article')];
-  entries.sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
+  entries.sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
   diary.append(...entries);
 
   // Keep the frozen desktop layout legible as a miniature, without changing its assets.
@@ -135,5 +159,6 @@
     });
   }
 </script>
+<script type="module" src="issue-status.js"></script>
 </body>
 </html>
