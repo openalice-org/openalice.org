@@ -10,6 +10,8 @@ Share this chapter at `https://openalice.org/lab/calmer-death-star-2026-12-03/`.
 
 The 4:19 walkthrough is a 1600-pixel-wide, 30fps H.264/AAC MP4 with fast-start metadata. Source, portable build, exact baseline and original recording are retained with the source-code link. Baseline: `e72263d0f968808434d2f4411e1b50c061615475`. Build command: `npm run build -- --base ./`. Earlier chapters and snapshots remain unchanged; this publication does not change the live application.
 
+Implementation and investigation follow-up: [navigation and roster #22](https://github.com/openalice-org/open-alice/issues/22), [labels and metadata #23](https://github.com/openalice-org/open-alice/issues/23), [researcher focus #24](https://github.com/openalice-org/open-alice/issues/24), and [area/colour semantics #21](https://github.com/openalice-org/open-alice/issues/21). These are linked from the diary entry and its generated chapter page.
+
 ## 2 December 2026 — Calmer country view
 
 Share this chapter at `https://openalice.org/lab/calmer-country-view-2026-12-02/`. Current opens first. Sketch explores Sweden with institution logos outside the country, coordinated arrivals and leader lines, outward-facing information cards and full domain rankings. Country points and research data are unchanged.

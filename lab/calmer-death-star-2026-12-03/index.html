@@ -40,6 +40,10 @@
     .entry-meta { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; margin: 8px 0 24px; color: var(--muted); font-size: 12px; line-height: 1.5; }
     .entry-heading h2 a { text-decoration: none; }
     .entry-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+    .entry-issues { margin-top: 24px; font-size: 14px; }
+    .entry-issues h3 { margin: 0 0 8px; font-size: 18px; }
+    .entry-issues ul { margin: 0; padding-left: 20px; }
+    .entry-issues li + li { margin-top: 4px; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -85,6 +89,15 @@
         </div>
       </section>
     </div>
+    <nav class="entry-issues" aria-label="Calmer death star issues">
+      <h3>Related issues</h3>
+      <ul>
+        <li><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a></li>
+        <li><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a></li>
+        <li><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a></li>
+        <li><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a></li>
+      </ul>
+    </nav>
   </article>
 </main>
 <footer><a href="/lab/#calmer-death-star-2026-12-03">Back to lab diary</a> · OpenAlice</footer>
