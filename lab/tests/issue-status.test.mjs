@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readIssue, issueSummary } from '../issue-status.js';
+import { readIssue, readIssues, issueSummary } from '../issue-status.js';
 
 const url = 'https://github.com/openalice-org/open-alice/issues/21';
 const now = 1_000_000;
@@ -48,4 +48,16 @@ test('malformed or mismatched responses cannot mark an issue as completed', asyn
   const result = await readIssue(url, { now, fetcher: async () => ({ ok: true, json: async () => ({ state: 'closed', html_url: url + '0' }) }) });
   assert.equal(result.state, 'unknown');
   assert.equal(issueSummary([]), 'No linked issues');
+});
+
+test('header and chapter copies share one request, including closed issues', async () => {
+  let requests = 0;
+  const results = await readIssues([url, url, url], { now, fetcher: async (...args) => {
+    requests++;
+    return response({ state: 'closed' })(...args);
+  } });
+  assert.equal(requests, 1);
+  assert.equal(results.size, 1);
+  assert.equal(results.get(url).state, 'closed');
+  assert.equal(issueSummary([...results.values()]), '1 closed');
 });

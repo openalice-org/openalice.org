@@ -61,28 +61,39 @@ function displayIssue(row, result) {
   if (result.checkedAt) row.title = `Checked ${new Date(result.checkedAt).toLocaleString()}`;
 }
 
-export async function refreshChapter(article, force = false, storage = null) {
-  const rows = [...article.querySelectorAll('[data-issue]')];
-  const button = article.querySelector('.issue-refresh');
-  if (!rows.length || button?.disabled) return;
-  if (button) button.disabled = true;
-  const results = await Promise.all(rows.map(row => readIssue(row.dataset.issue, { storage, force })));
-  rows.forEach((row, i) => displayIssue(row, results[i]));
-  article.querySelector('.chapter-status').textContent = issueSummary(results);
-  if (button) button.disabled = false;
+export async function readIssues(urls, options = {}) {
+  const unique = [...new Set(urls)];
+  return new Map(await Promise.all(unique.map(async url => [url, await readIssue(url, options)])));
+}
+
+let refreshing = false;
+export async function refreshAll(root, force = false, storage = null) {
+  if (refreshing) return;
+  refreshing = true;
+  const rows = [...root.querySelectorAll('[data-issue]')];
+  const buttons = [...root.querySelectorAll('.issue-refresh')];
+  buttons.forEach(button => { button.disabled = true; });
+  try {
+    const results = await readIssues(rows.map(row => row.dataset.issue), { storage, force });
+    rows.forEach(row => displayIssue(row, results.get(row.dataset.issue)));
+    for (const group of root.querySelectorAll('article[data-chapter], .issue-overview-group')) {
+      const urls = [...new Set([...group.querySelectorAll('[data-issue]')].map(row => row.dataset.issue))];
+      group.querySelector('.chapter-status').textContent = issueSummary(urls.map(url => results.get(url)));
+    }
+    const overview = root.querySelector('.overview-status');
+    if (overview) overview.textContent = issueSummary([...results.values()]);
+  } finally {
+    buttons.forEach(button => { button.disabled = false; });
+    refreshing = false;
+  }
 }
 
 if (typeof document !== 'undefined') {
   let storage = null;
   try { storage = window.sessionStorage; } catch { /* Private browsing may disable storage. */ }
-  for (const article of document.querySelectorAll('article[data-chapter]')) {
-    // Supersession is an editorial decision, independent of issue completion.
-    // Keep its explicit link in the HTML so it also works without JavaScript.
-    const button = article.querySelector('.issue-refresh');
-    if (button) {
-      button.hidden = false;
-      button.addEventListener('click', () => refreshChapter(article, true, storage));
-      refreshChapter(article, false, storage);
-    }
+  for (const button of document.querySelectorAll('.issue-refresh')) {
+    button.hidden = false;
+    button.addEventListener('click', () => refreshAll(document, true, storage));
   }
+  refreshAll(document, false, storage);
 }
