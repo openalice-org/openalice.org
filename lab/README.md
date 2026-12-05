@@ -1,8 +1,18 @@
 # Lab diary
 
-One unlisted page at `/lab/` holds dated entries, newest first. The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
+One unlisted page at `/lab/` holds dated entries, in ascending chapter order. The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
 
-Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their machine-readable dates, newest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the end of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+
+## Chapter numbers and status
+
+Assign each new article a stable `data-chapter` number and use the same number in its heading. Numbers increase from oldest to newest; do not renumber earlier chapters. Same-day chapters have distinct numbers. Regenerate all chapter pages after changing shared diary markup or styling.
+
+Link follow-up issues using `li[data-issue]` with a canonical public GitHub issue URL. `issue-status.js` reads GitHub's public API with GET requests only. It displays open/closed boxes, distinguishes closures marked not planned, and never changes issue state. GitHub is authoritative. Session caching lasts five minutes; Refresh status bypasses it. Offline, blocked or rate-limited requests show unavailable status, or explicitly labelled saved status. With JavaScript disabled, issue links still work and the page makes no live-status claim.
+
+Issue completion does not mean a sketch is superseded. Only after an explicit editorial decision, add `data-superseded-by="later-chapter-slug"` to the older article and regenerate the pages. The generator inserts a visible successor link in the diary and the standalone page and rejects missing or earlier targets. No chapters have been marked superseded yet. Closed issues remain visible in superseded chapters.
+
+Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
 ## 3 December 2026 — Calmer death star
 

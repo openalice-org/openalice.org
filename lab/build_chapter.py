@@ -7,11 +7,43 @@ from pathlib import Path
 import re
 
 
+def sync_chapter_metadata(diary):
+    """Keep stable numbering and explicit supersession links in static HTML."""
+    articles = list(re.finditer(r'  <article id="([^"]+)"[^>]*>.*?  </article>', diary, re.S))
+    chapters = {}
+    numbers = set()
+    for match in articles:
+        article = match.group()
+        number_match = re.search(r'data-chapter="([1-9][0-9]*)"', article)
+        if not number_match:
+            raise ValueError(f"Missing stable chapter number: {match.group(1)}")
+        number = int(number_match.group(1))
+        if number in numbers:
+            raise ValueError(f"Duplicate chapter number: {number}")
+        numbers.add(number)
+        chapters[match.group(1)] = number
+    for match in reversed(articles):
+        article = re.sub(r'\n      <p class="chapter-superseded">.*?</p>', '', match.group(), flags=re.S)
+        successor = re.search(r'data-superseded-by="([^"]+)"', article)
+        if successor:
+            target = successor.group(1)
+            if target not in chapters or chapters[target] <= chapters[match.group(1)]:
+                raise ValueError("A superseding chapter must exist and have a later number")
+            note = f'\n      <p class="chapter-superseded">Superseded by <a href="/lab/{target}/">chapter {chapters[target]}</a>.</p>'
+            article = re.sub(r'(<p class="chapter-status"[^>]*>.*?</p>)', lambda m: m.group() + note, article, count=1, flags=re.S)
+        diary = diary[:match.start()] + article + diary[match.end():]
+    return diary
+
+
 def build_chapter(slug):
     if not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", slug):
         raise ValueError("Use an existing chapter ID as the slug")
     lab = Path(__file__).resolve().parent
-    diary = (lab / "index.html").read_text()
+    source = lab / "index.html"
+    original = source.read_text()
+    diary = sync_chapter_metadata(original)
+    if diary != original:
+        source.write_text(diary)
     articles = re.findall(r'  <article id="([^"]+)"[^>]*>.*?  </article>', diary, re.S)
     if articles.count(slug) != 1:
         raise ValueError(f"Expected exactly one chapter named {slug}")

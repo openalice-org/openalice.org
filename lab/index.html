@@ -28,8 +28,18 @@
     .entry-heading h2 a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
     .entry-issues { margin-top: 24px; font-size: 14px; }
     .entry-issues h3 { margin: 0 0 8px; font-size: 18px; }
-    .entry-issues ul { margin: 0; padding-left: 20px; }
+    .entry-issues ul { margin: 0; padding: 0; list-style: none; }
     .entry-issues li + li { margin-top: 4px; }
+    .chapter-status { margin: -12px 0 24px; color: var(--muted); font-size: 13px; }
+    .chapter-superseded { margin: -12px 0 24px; font-size: 13px; }
+    .entry-issues li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+    .issue-check { flex: 0 0 16px; width: 16px; height: 16px; border: 1px solid #92958e; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 3px; font: 13px/1 sans-serif; color: var(--muted); }
+    .issue-check[data-state="closed"] { color: #426448; border-color: #69836b; background: #edf2eb; }
+    .issue-check[data-state="unknown"] { border-style: dashed; }
+    .issue-state, .issue-sync { color: var(--muted); font-size: 12px; }
+    .issue-sync { margin-bottom: 0; }
+    .issue-refresh { border: 0; padding: 0; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
+    .issue-refresh:disabled { opacity: .6; cursor: wait; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -53,115 +63,36 @@
   <h1><a class="brand" href="../"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
 </header>
 <main>
-  <article id="calmer-death-star-2026-12-03" data-description="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
+  <article id="researcher-view-2026-11-22" data-chapter="1" data-description="Embedding positions in this sketch are simulated from paper titles.">
     <div class="entry-heading">
-      <h2><a href="#calmer-death-star-2026-12-03">Calmer death star</a></h2>
-      <p class="entry-meta"><time class="entry-date" datetime="2026-12-03">3 December 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-12-03-calmer-death-star" target="_blank" rel="noopener">Source code ↗</a></p>
+      <h2><a href="#researcher-view-2026-11-22">1. Adding vector space to single researcher view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-22">22 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-22-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
     </div>
     <div class="entry-media">
-      <section class="media-card" id="prototype-card-calmer-death-star-2026-12-03" aria-label="Interactive prototype">
-        <a class="expand-link" data-expand="prototype-card-calmer-death-star-2026-12-03" href="assets/calmer-death-star-2026-12-03/index.html?view=current" target="_blank" rel="noopener" aria-label="Expand Calmer death star prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <iframe src="assets/calmer-death-star-2026-12-03/index.html?view=current" title="Calmer death star prototype: Current and Sketch, 3 December" allowfullscreen></iframe>
+      <section class="media-card" id="prototype-card" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card" href="assets/researcher-view-2026-11-22/index.html?personView=original&amp;person=A5035932611" target="_blank" rel="noopener" aria-label="Expand prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage" id="prototype-stage">
+          <iframe id="prototype" loading="lazy" src="assets/researcher-view-2026-11-22/index.html?personView=original&amp;person=A5035932611" title="Researcher view prototype: Current, Simplified and Embedding-based" allowfullscreen></iframe>
         </div>
       </section>
-      <section class="media-card" id="video-card-calmer-death-star-2026-12-03" aria-label="Recorded walkthrough">
-        <a class="expand-link" data-expand="video-card-calmer-death-star-2026-12-03" href="assets/calmer-death-star-walkthrough-2026-12-03.mp4" target="_blank" rel="noopener" aria-label="Expand Calmer death star walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+      <section class="media-card" id="video-card" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card" href="assets/researcher-view-walkthrough-2026-11-22.mp4" target="_blank" rel="noopener" aria-label="Expand walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
         <div class="media-stage">
-          <video controls playsinline preload="metadata" poster="assets/calmer-death-star-poster-2026-12-03.jpg" aria-label="Calmer death star walkthrough, 3 December">
-            <source src="assets/calmer-death-star-walkthrough-2026-12-03.mp4" type="video/mp4">
-            <a href="assets/calmer-death-star-walkthrough-2026-12-03.mp4">Download the walkthrough</a>
-          </video>
-        </div>
-      </section>
-    </div>
-    <nav class="entry-issues" aria-label="Calmer death star issues">
-      <h3>Related issues</h3>
-      <ul>
-        <li><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a></li>
-        <li><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a></li>
-        <li><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a></li>
-        <li><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a></li>
-      </ul>
-    </nav>
-  </article>
-
-  <article id="calmer-country-view-2026-12-02" data-description="Explore Sweden with quieter institution markers, anchored details and animated domain rankings.">
-    <div class="entry-heading">
-      <h2><a href="#calmer-country-view-2026-12-02">Calmer country view</a></h2>
-      <p class="entry-meta"><time class="entry-date" datetime="2026-12-02">2 December 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-12-02-calmer-country-view" target="_blank" rel="noopener">Source code ↗</a></p>
-    </div>
-    <div class="entry-media">
-      <section class="media-card" id="prototype-card-calmer-country-view-2026-12-02" aria-label="Interactive prototype">
-        <a class="expand-link" data-expand="prototype-card-calmer-country-view-2026-12-02" href="assets/calmer-country-view-2026-12-02/index.html?view=current" target="_blank" rel="noopener" aria-label="Expand Calmer country view prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <iframe src="assets/calmer-country-view-2026-12-02/index.html?view=current" title="Calmer country view prototype: Current and Sketch, 2 December" allowfullscreen></iframe>
-        </div>
-      </section>
-      <section class="media-card" id="video-card-calmer-country-view-2026-12-02" aria-label="Recorded walkthrough">
-        <a class="expand-link" data-expand="video-card-calmer-country-view-2026-12-02" href="assets/calmer-country-view-walkthrough-2026-12-02.mp4" target="_blank" rel="noopener" aria-label="Expand Calmer country view walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <video controls playsinline preload="metadata" poster="assets/calmer-country-view-poster-2026-12-02.jpg" aria-label="Calmer country view walkthrough, 2 December">
-            <source src="assets/calmer-country-view-walkthrough-2026-12-02.mp4" type="video/mp4">
-            <a href="assets/calmer-country-view-walkthrough-2026-12-02.mp4">Download the walkthrough</a>
+          <video controls playsinline preload="metadata" poster="assets/researcher-view-poster.jpg" aria-label="Researcher view walkthrough">
+            <source src="assets/researcher-view-walkthrough-2026-11-22.mp4" type="video/mp4">
+            <a href="assets/researcher-view-walkthrough-2026-11-22.mp4">Download the walkthrough</a>
           </video>
         </div>
       </section>
     </div>
   </article>
 
-  <article id="cleaner-landing-page-2026-11-29" data-description="Explore the map with a brief arrival, clearer domain totals and animated country comparisons.">
+  <article id="researcher-view-2026-11-28" data-chapter="2" data-description="A quieter researcher view, using the topic map. The optional trajectory connects each year’s most-cited paper.">
     <div class="entry-heading">
-      <h2><a href="#cleaner-landing-page-2026-11-29">Cleaner landing page</a></h2>
-      <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-cleaner-landing-page" target="_blank" rel="noopener">Source code ↗</a></p>
-    </div>
-    <div class="entry-media">
-      <section class="media-card" id="prototype-card-cleaner-landing-page-2026-11-29" aria-label="Interactive prototype">
-        <a class="expand-link" data-expand="prototype-card-cleaner-landing-page-2026-11-29" href="assets/cleaner-landing-page-2026-11-29/lab.html?view=current" target="_blank" rel="noopener" aria-label="Expand Cleaner landing page prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <iframe src="assets/cleaner-landing-page-2026-11-29/lab.html?view=current" title="Cleaner landing page prototype: Current and Sketch, 29 November" allowfullscreen></iframe>
-        </div>
-      </section>
-      <section class="media-card" id="video-card-cleaner-landing-page-2026-11-29" aria-label="Recorded walkthrough">
-        <a class="expand-link" data-expand="video-card-cleaner-landing-page-2026-11-29" href="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4" target="_blank" rel="noopener" aria-label="Expand Cleaner landing page walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <video controls playsinline preload="metadata" poster="assets/cleaner-landing-page-poster-2026-11-29.jpg" aria-label="Cleaner landing page walkthrough, 29 November">
-            <source src="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4" type="video/mp4">
-            <a href="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4">Download the walkthrough</a>
-          </video>
-        </div>
-      </section>
-    </div>
-  </article>
-
-  <article id="researcher-list-2026-11-29" data-description="Explore a researcher in place, then follow collaborators through the list and back.">
-    <div class="entry-heading">
-      <h2><a href="#researcher-list-2026-11-29">Single researcher in list view</a></h2>
-      <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
-    </div>
-    <div class="entry-media">
-      <section class="media-card" id="prototype-card-2026-11-29" aria-label="Interactive prototype">
-        <a class="expand-link" data-expand="prototype-card-2026-11-29" href="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" target="_blank" rel="noopener" aria-label="Expand 29 November prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <iframe src="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" title="Researcher list prototype: Current and Sketch, 29 November" allowfullscreen></iframe>
-        </div>
-      </section>
-      <section class="media-card" id="video-card-2026-11-29" aria-label="Recorded walkthrough">
-        <a class="expand-link" data-expand="video-card-2026-11-29" href="assets/researcher-list-walkthrough-2026-11-29.mp4" target="_blank" rel="noopener" aria-label="Expand 29 November walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage">
-          <video controls playsinline preload="metadata" poster="assets/researcher-list-poster-2026-11-29.jpg" aria-label="Researcher list walkthrough, 29 November">
-            <source src="assets/researcher-list-walkthrough-2026-11-29.mp4" type="video/mp4">
-            <a href="assets/researcher-list-walkthrough-2026-11-29.mp4">Download the walkthrough</a>
-          </video>
-        </div>
-      </section>
-    </div>
-  </article>
-
-  <article id="researcher-view-2026-11-28" data-description="A quieter researcher view, using the topic map. The optional trajectory connects each year’s most-cited paper.">
-    <div class="entry-heading">
-      <h2><a href="#researcher-view-2026-11-28">Single researcher in modal view</a></h2>
+      <h2><a href="#researcher-view-2026-11-28">2. Single researcher in modal view</a></h2>
       <p class="entry-meta"><time class="entry-date" datetime="2026-11-28">28 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-28-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
     </div>
     <div class="entry-media">
       <section class="media-card" id="prototype-card-2026-11-28" aria-label="Interactive prototype">
@@ -182,37 +113,122 @@
     </div>
   </article>
 
-  <article id="researcher-view-2026-11-22" data-description="Embedding positions in this sketch are simulated from paper titles.">
+  <article id="researcher-list-2026-11-29" data-chapter="3" data-description="Explore a researcher in place, then follow collaborators through the list and back.">
     <div class="entry-heading">
-      <h2><a href="#researcher-view-2026-11-22">Adding vector space to single researcher view</a></h2>
-      <p class="entry-meta"><time class="entry-date" datetime="2026-11-22">22 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-22-researcher-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <h2><a href="#researcher-list-2026-11-29">3. Single researcher in list view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-researcher-list" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
     </div>
     <div class="entry-media">
-      <section class="media-card" id="prototype-card" aria-label="Interactive prototype">
-        <a class="expand-link" data-expand="prototype-card" href="assets/researcher-view-2026-11-22/index.html?personView=original&amp;person=A5035932611" target="_blank" rel="noopener" aria-label="Expand prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
-        <div class="media-stage" id="prototype-stage">
-          <iframe id="prototype" loading="lazy" src="assets/researcher-view-2026-11-22/index.html?personView=original&amp;person=A5035932611" title="Researcher view prototype: Current, Simplified and Embedding-based" allowfullscreen></iframe>
+      <section class="media-card" id="prototype-card-2026-11-29" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-2026-11-29" href="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" target="_blank" rel="noopener" aria-label="Expand 29 November prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/researcher-list-2026-11-29/lab.html?person=A5035932611&amp;view=current" title="Researcher list prototype: Current and Sketch, 29 November" allowfullscreen></iframe>
         </div>
       </section>
-      <section class="media-card" id="video-card" aria-label="Recorded walkthrough">
-        <a class="expand-link" data-expand="video-card" href="assets/researcher-view-walkthrough-2026-11-22.mp4" target="_blank" rel="noopener" aria-label="Expand walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+      <section class="media-card" id="video-card-2026-11-29" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-2026-11-29" href="assets/researcher-list-walkthrough-2026-11-29.mp4" target="_blank" rel="noopener" aria-label="Expand 29 November walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
         <div class="media-stage">
-          <video controls playsinline preload="metadata" poster="assets/researcher-view-poster.jpg" aria-label="Researcher view walkthrough">
-            <source src="assets/researcher-view-walkthrough-2026-11-22.mp4" type="video/mp4">
-            <a href="assets/researcher-view-walkthrough-2026-11-22.mp4">Download the walkthrough</a>
+          <video controls playsinline preload="metadata" poster="assets/researcher-list-poster-2026-11-29.jpg" aria-label="Researcher list walkthrough, 29 November">
+            <source src="assets/researcher-list-walkthrough-2026-11-29.mp4" type="video/mp4">
+            <a href="assets/researcher-list-walkthrough-2026-11-29.mp4">Download the walkthrough</a>
           </video>
         </div>
       </section>
     </div>
   </article>
+
+  <article id="cleaner-landing-page-2026-11-29" data-chapter="4" data-description="Explore the map with a brief arrival, clearer domain totals and animated country comparisons.">
+    <div class="entry-heading">
+      <h2><a href="#cleaner-landing-page-2026-11-29">4. Cleaner landing page</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-11-29">29 November 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-11-29-cleaner-landing-page" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
+    </div>
+    <div class="entry-media">
+      <section class="media-card" id="prototype-card-cleaner-landing-page-2026-11-29" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-cleaner-landing-page-2026-11-29" href="assets/cleaner-landing-page-2026-11-29/lab.html?view=current" target="_blank" rel="noopener" aria-label="Expand Cleaner landing page prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/cleaner-landing-page-2026-11-29/lab.html?view=current" title="Cleaner landing page prototype: Current and Sketch, 29 November" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section class="media-card" id="video-card-cleaner-landing-page-2026-11-29" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-cleaner-landing-page-2026-11-29" href="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4" target="_blank" rel="noopener" aria-label="Expand Cleaner landing page walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <video controls playsinline preload="metadata" poster="assets/cleaner-landing-page-poster-2026-11-29.jpg" aria-label="Cleaner landing page walkthrough, 29 November">
+            <source src="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4" type="video/mp4">
+            <a href="assets/cleaner-landing-page-walkthrough-2026-11-29.mp4">Download the walkthrough</a>
+          </video>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <article id="calmer-country-view-2026-12-02" data-chapter="5" data-description="Explore Sweden with quieter institution markers, anchored details and animated domain rankings.">
+    <div class="entry-heading">
+      <h2><a href="#calmer-country-view-2026-12-02">5. Calmer country view</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-12-02">2 December 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-12-02-calmer-country-view" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
+    </div>
+    <div class="entry-media">
+      <section class="media-card" id="prototype-card-calmer-country-view-2026-12-02" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-calmer-country-view-2026-12-02" href="assets/calmer-country-view-2026-12-02/index.html?view=current" target="_blank" rel="noopener" aria-label="Expand Calmer country view prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/calmer-country-view-2026-12-02/index.html?view=current" title="Calmer country view prototype: Current and Sketch, 2 December" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section class="media-card" id="video-card-calmer-country-view-2026-12-02" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-calmer-country-view-2026-12-02" href="assets/calmer-country-view-walkthrough-2026-12-02.mp4" target="_blank" rel="noopener" aria-label="Expand Calmer country view walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <video controls playsinline preload="metadata" poster="assets/calmer-country-view-poster-2026-12-02.jpg" aria-label="Calmer country view walkthrough, 2 December">
+            <source src="assets/calmer-country-view-walkthrough-2026-12-02.mp4" type="video/mp4">
+            <a href="assets/calmer-country-view-walkthrough-2026-12-02.mp4">Download the walkthrough</a>
+          </video>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <article id="calmer-death-star-2026-12-03" data-chapter="6" data-description="Explore the discipline wheel with quieter labels, clearer navigation and focused researcher details.">
+    <div class="entry-heading">
+      <h2><a href="#calmer-death-star-2026-12-03">6. Calmer death star</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-12-03">3 December 2026</time><span aria-hidden="true">·</span><a href="https://github.com/openalice-org/inner-workings/tree/main/lab/2026-12-03-calmer-death-star" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p class="chapter-status" aria-live="polite">4 linked issues · status not checked</p>
+    </div>
+    <div class="entry-media">
+      <section class="media-card" id="prototype-card-calmer-death-star-2026-12-03" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-calmer-death-star-2026-12-03" href="assets/calmer-death-star-2026-12-03/index.html?view=current" target="_blank" rel="noopener" aria-label="Expand Calmer death star prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/calmer-death-star-2026-12-03/index.html?view=current" title="Calmer death star prototype: Current and Sketch, 3 December" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section class="media-card" id="video-card-calmer-death-star-2026-12-03" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-calmer-death-star-2026-12-03" href="assets/calmer-death-star-walkthrough-2026-12-03.mp4" target="_blank" rel="noopener" aria-label="Expand Calmer death star walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <video controls playsinline preload="metadata" poster="assets/calmer-death-star-poster-2026-12-03.jpg" aria-label="Calmer death star walkthrough, 3 December">
+            <source src="assets/calmer-death-star-walkthrough-2026-12-03.mp4" type="video/mp4">
+            <a href="assets/calmer-death-star-walkthrough-2026-12-03.mp4">Download the walkthrough</a>
+          </video>
+        </div>
+      </section>
+    </div>
+    <nav class="entry-issues" aria-label="Calmer death star issues">
+      <h3>Issues</h3>
+      <ul>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/22"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/23"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/24"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/21"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">Not checked</span></li>
+      </ul>
+      <p class="issue-sync">Read-only status from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
+    </nav>
+  </article>
 </main>
 <footer>OpenAlice · Lab diary</footer>
 <script>
-  // Keep the latest date first. Chapters on the same date retain their authored order;
-  // distinct chapter IDs and titles allow multiple entries per day.
+  // Stable chapter numbers preserve the reading order, including same-day entries.
   const diary = document.querySelector('main');
   const entries = [...diary.querySelectorAll(':scope > article')];
-  entries.sort((a, b) => b.querySelector('time').dateTime.localeCompare(a.querySelector('time').dateTime));
+  entries.sort((a, b) => Number(a.dataset.chapter) - Number(b.dataset.chapter));
   diary.append(...entries);
 
   // Keep the frozen desktop layout legible as a miniature, without changing its assets.
@@ -254,5 +270,6 @@
     });
   }
 </script>
+<script type="module" src="issue-status.js"></script>
 </body>
 </html>
