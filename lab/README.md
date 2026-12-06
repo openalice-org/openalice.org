@@ -16,6 +16,14 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 6 December 2026 — Alternative Death Star Dynamics
+
+Chapter 7: `https://openalice.org/lab/alternative-death-star-dynamics-2026-12-06/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. The wheel keeps its total size and taxonomy order while fields and blocks reshape with the chosen entity and period. The final arrival is Grow + turn followed by an overlapping clockwise label wave; no test controls remain.
+
+Splinter previews, geographic navigation, panel transitions and metadata highlights animate coherently. A pinned subject survives same-level comparisons and period changes, but clears when moving between region, country and university. Profile captions follow the previewed entity and remain independent of period. Field size means researcher share; block size means period-specific quantum-paper weight within a field; continuous colour bands show whole-profile classification scores. Detailed definitions, validation and open questions are in the source-code archive's DESIGN.md.
+
+The 3:16 walkthrough is a 1600-pixel-wide, 30 fps H.264/AAC MP4 with fast-start metadata. The complete original recording, exact working source, portable build, baseline source and checksums are retained privately. Shared-journey baseline: `86a3750a7c5159f01f7ea1f011daffe24fbc93b0`. Build: TypeScript app check, then `vite build --configLoader runner --base ./`. Earlier chapter snapshots and the integration branch are unchanged; this publication does not deploy to the live application.
+
 ## 3 December 2026 — Calmer death star
 
 Share this chapter at `https://openalice.org/lab/calmer-death-star-2026-12-03/`. Current opens first. Sketch keeps the discipline mosaic while exploring quieter labels, country-to-university navigation, animated lists and a staged, raised researcher focus. The meaning of block area and sampled colours remains an explicit design/data question in the archive notes.
