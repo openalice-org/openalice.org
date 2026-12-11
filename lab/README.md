@@ -16,6 +16,14 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 11 December 2026 — Less chrome
+
+Chapter 8: `https://openalice.org/lab/less-chrome-2026-12-11/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. One geographic panel spans the graphical views, sorting stays in the panel, and the footer picker owns parent navigation. Icon-only view choices, scope-driven box/density representations and two domain-view checkboxes reduce the controls. Grouping by primary domain fades out the triangle and moves labels to the groups; patent filtering and panel transitions animate in stages.
+
+The 6:05 walkthrough is a 1600-pixel-wide, 30 fps H.264/AAC MP4 with fast-start metadata. The complete original, runnable snapshot, reviewed source, baseline archive and checksums are retained behind the source-code link. Baseline: `86278492c055ffa1792e25b6425e968584fb39f2`. Build: `npm run build -- --base ./`. Only the packaged title and relative favicon reference differ from the working source. Earlier snapshot assets remain unchanged. This publication does not deploy to the live application or publish its pending PR.
+
+The current export has aggregate patent counts but no individual records. Years filter researchers, not patent application dates, and aggregate totals are not verified distinct patent counts. The source archive records this limitation and the remaining regression checks.
+
 ## 6 December 2026 — Alternative Death Star Dynamics
 
 Chapter 7: `https://openalice.org/lab/alternative-death-star-dynamics-2026-12-06/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. The wheel keeps its total size and taxonomy order while fields and blocks reshape with the chosen entity and period. The final arrival is Grow + turn followed by an overlapping clockwise label wave; no test controls remain.
