@@ -4,6 +4,8 @@ One unlisted page at `/lab/` holds dated entries, newest first (descending chapt
 
 Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently inside the browser viewport, without entering browser fullscreen. Escape, the collapse arrow or the backdrop closes the expanded panel; the prototype and video stay mounted. Narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers, highest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
 
+Implementation PRs are linked separately below the media. They are reviewable code changes, not completed-issue checkboxes; follow their GitHub link for draft, open, closed or merged status. Existing issue links remain independent.
+
 ## Chapter numbers and status
 
 Assign each new article a stable `data-chapter` number and use the same number in its heading. Numbers increase from oldest to newest; do not renumber earlier chapters. Same-day chapters have distinct numbers. Regenerate all chapter pages after changing shared diary markup or styling.
@@ -20,7 +22,7 @@ Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter
 
 Chapter 8: `https://openalice.org/lab/less-chrome-2026-12-11/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. One geographic panel spans the graphical views, sorting stays in the panel, and the footer picker owns parent navigation. Icon-only view choices, scope-driven box/density representations and two domain-view checkboxes reduce the controls. Grouping by primary domain fades out the triangle and moves labels to the groups; patent filtering and panel transitions animate in stages.
 
-The 6:05 walkthrough is a 1600-pixel-wide, 30 fps H.264/AAC MP4 with fast-start metadata. The runnable snapshot, reviewed source, baseline archive and checksums are retained behind the source-code link. The MP4 is the retained walkthrough; no additional original is archived. Baseline: `86278492c055ffa1792e25b6425e968584fb39f2`. Build: `npm run build -- --base ./`. Only the packaged title and relative favicon reference differ from the working source. Earlier snapshot assets remain unchanged. This publication does not deploy to the live application or publish its pending PR.
+The 6:05 walkthrough is a 1600-pixel-wide, 30 fps H.264/AAC MP4 with fast-start metadata. The runnable snapshot, reviewed source, baseline archive and checksums are retained behind the source-code link. The MP4 is the retained walkthrough; no additional original is archived. Baseline: `86278492c055ffa1792e25b6425e968584fb39f2`. Build: `npm run build -- --base ./`. Only the packaged title and relative favicon reference differ from the working source. Earlier snapshot assets remain unchanged. The implementation is tracked in [PR #33](https://github.com/openalice-org/open-alice/pull/33). Publishing the diary does not deploy the application.
 
 The current export has aggregate patent counts but no individual records. Years filter researchers, not patent application dates, and aggregate totals are not verified distinct patent counts. The source archive records this limitation and the remaining regression checks.
 
