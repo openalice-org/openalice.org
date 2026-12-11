@@ -2,7 +2,7 @@
 
 One unlisted page at `/lab/` holds dated entries, newest first (descending chapter number). The public site navigation does not link here. The page requests `noindex`; it is accessible without authentication.
 
-Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently; narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers, highest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
+Each entry pairs a frozen interactive snapshot on the left with a walkthrough on the right. Both expand independently inside the browser viewport, without entering browser fullscreen. Escape, the collapse arrow or the backdrop closes the expanded panel; the prototype and video stay mounted. Narrow screens stack them. The hosted preview omits the optional lab-note query parameter, since the diary supplies its context. Use a descriptive chapter title, with the date and source link in a quiet metadata row below it. Add future entries at the top of `index.html`, with distinct topic-and-date anchors; the page also sorts entries by their stable chapter numbers, highest first. Keep earlier snapshot assets unchanged so the diary records what was explored at that time.
 
 ## Chapter numbers and status
 
@@ -16,7 +16,7 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
-## 11 December 2026 — Less chrome
+## 11 December 2026 — Coherent Chrome
 
 Chapter 8: `https://openalice.org/lab/less-chrome-2026-12-11/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. One geographic panel spans the graphical views, sorting stays in the panel, and the footer picker owns parent navigation. Icon-only view choices, scope-driven box/density representations and two domain-view checkboxes reduce the controls. Grouping by primary domain fades out the triangle and moves labels to the groups; patent filtering and panel transitions animate in stages.
 
