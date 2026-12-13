@@ -60,7 +60,7 @@ for (const link of document.querySelectorAll('[data-expand]')) {
     // Keyboard events do not bubble out of iframes. Cover same-origin snapshots
     // and their nested comparison frames, including frames loaded after opening.
     const watchDocument = doc => {
-      if (!doc || documents.has(doc)) return;
+      if (!doc || !doc.documentElement || documents.has(doc)) return;
       documents.add(doc);
       doc.addEventListener('keydown', onKey, true);
       cleanup.push(() => doc.removeEventListener('keydown', onKey, true));

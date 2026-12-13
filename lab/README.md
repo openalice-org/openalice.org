@@ -18,6 +18,18 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 12–13 December 2026 — Five Kinds of Failure
+
+Chapter 9: `https://openalice.org/lab/five-kinds-of-failure-2026-12-13/`.
+Current and A–F remain selectable, including all five E styles. F opens first.
+No sketch is a chosen direction; the chapter documents unresolved exploration.
+The private source archive preserves source/data, portable preview, baseline and
+historical checkpoints. Earlier snapshots are unchanged.
+
+The complete 4:01 walkthrough is a 1600px-wide, 30fps H.264/AAC MP4 with audio
+and fast-start metadata. The original recording remains on the local Desktop.
+Publication does not merge or deploy the application PR.
+
 ## 11 December 2026 — Coherent Chrome
 
 Chapter 8: `https://openalice.org/lab/less-chrome-2026-12-11/`. The reviewed Sketch opens at New Nordics, with Current available for comparison. One geographic panel spans the graphical views, sorting stays in the panel, and the footer picker owns parent navigation. Icon-only view choices, scope-driven box/density representations and two domain-view checkboxes reduce the controls. Grouping by primary domain fades out the triangle and moves labels to the groups; patent filtering and panel transitions animate in stages.

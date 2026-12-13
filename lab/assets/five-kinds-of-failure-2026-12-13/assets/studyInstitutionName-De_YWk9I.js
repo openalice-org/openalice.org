@@ -1,0 +1,1 @@
+function e(e){return(e===`Gothenburg`?`University of Gothenburg`:e).replace(/\s+\([A-Za-z][A-Za-z0-9&.-]*\)$/,``)}export{e as t};
