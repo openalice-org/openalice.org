@@ -77,6 +77,12 @@
     <div class="issue-overview-body">
       <p class="issue-sync">Open and closed issues, read from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
       <section class="issue-overview-group entry-issues">
+        <h3><a href="/lab/#blink-of-an-eye-2026-12-18">10. Blink of an Eye</a></h3>
+        <p class="chapter-status" aria-live="polite">No linked issues</p>
+
+
+      </section>
+      <section class="issue-overview-group entry-issues">
         <h3><a href="/lab/#five-kinds-of-failure-2026-12-13">9. Five Kinds of Failure</a></h3>
         <p class="chapter-status" aria-live="polite">No linked issues</p>
 
@@ -149,6 +155,45 @@
   <!-- issue-overview:end -->
 </header>
 <main>
+  <article id="blink-of-an-eye-2026-12-18" data-chapter="10" data-description="Hide the whole panel and bring it back with a blink: quieter contextual controls and a shared patent-holder selection across views.">
+    <div class="entry-heading">
+      <h2><a href="#blink-of-an-eye-2026-12-18">10. Blink of an Eye</a></h2>
+      <p class="entry-meta"><time class="entry-date" datetime="2026-12-18">18 December 2026</time><span aria-hidden="true">·</span><a href="assets/blink-of-an-eye-source-2026-12-18.tar.gz" target="_blank" rel="noopener">Source code ↗</a></p>
+      <p>A working interaction sketch: the panel disappears completely, then returns through the eye beneath the contextual control.</p>
+      <p class="chapter-status" aria-live="polite">No linked issues</p>
+    </div>
+    <div class="entry-media">
+      <section class="media-card" id="prototype-card-blink-of-an-eye-2026-12-18" aria-label="Interactive prototype">
+        <a class="expand-link" data-expand="prototype-card-blink-of-an-eye-2026-12-18" href="assets/blink-of-an-eye-2026-12-18/index.html?view=sketch" target="_blank" rel="noopener" aria-label="Expand Blink of an Eye prototype"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <iframe src="assets/blink-of-an-eye-2026-12-18/index.html?view=sketch" title="Blink of an Eye prototype: Current and Sketch, 18 December" allowfullscreen></iframe>
+        </div>
+      </section>
+      <section class="media-card" id="video-card-blink-of-an-eye-2026-12-18" aria-label="Recorded walkthrough">
+        <a class="expand-link" data-expand="video-card-blink-of-an-eye-2026-12-18" href="assets/blink-of-an-eye-walkthrough-2026-12-18.mp4" target="_blank" rel="noopener" aria-label="Expand Blink of an Eye walkthrough"><svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-7 7M10 20H4v-6M4 20l7-7"/></svg><svg class="collapse-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4l-7 7m0-6v6h6M4 20l7-7m-6 0h6v6"/></svg></a>
+        <div class="media-stage">
+          <video controls playsinline preload="metadata" poster="assets/blink-of-an-eye-poster-2026-12-18.jpg" aria-label="Blink of an Eye walkthrough, 18 December">
+            <source src="assets/blink-of-an-eye-walkthrough-2026-12-18.mp4" type="video/mp4">
+            <a href="assets/blink-of-an-eye-walkthrough-2026-12-18.mp4">Download the walkthrough</a>
+          </video>
+        </div>
+      </section>
+    </div>
+    <section class="entry-issues" aria-label="Implementation">
+      <h3>Implementation</h3>
+      <p><a href="https://github.com/openalice-org/open-alice/pull/37" target="_blank" rel="noopener">Draft PR #37 · Blink of an Eye</a></p>
+      <p class="issue-sync">Review, remaining work and current merge status on GitHub.</p>
+    </section>
+    <section class="entry-issues" aria-label="Sketch and integration notes">
+      <details>
+        <summary>Sketch and implementation handoff</summary>
+        <p>Current preserves the earlier behaviour. Sketch explores the full hide/return animation, the blinking eye, quieter gear/sliders controls and stacked checkbox menus. Patent holders follows the selected researchers through Geo, Disciplines, Axes, Domains and List; Patents is available as a panel metric.</p>
+        <p>The draft PR carries the application changes without the Current/Sketch comparison shell. Integration with the current panel architecture, motion hardening, accessibility and device regression remain part of the production handoff.</p>
+        <p>Patent values use the current export's per-person counts: 3,084 is not a verified distinct patent total. Periods select researchers by activity, not patent dates. Filtered paper totals may count shared work more than once. Publication freezes the experiment; it does not deploy the application PR or supersede earlier chapters.</p>
+      </details>
+    </section>
+  </article>
+
   <article id="five-kinds-of-failure-2026-12-13" data-chapter="9" data-description="Six approaches to a living research landscape: particles, stories, organic strands, epicentres and university mountains. An unresolved exploration, not a chosen design.">
     <div class="entry-heading">
       <h2><a href="#five-kinds-of-failure-2026-12-13">9. Five Kinds of Failure</a></h2>

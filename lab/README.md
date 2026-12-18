@@ -18,6 +18,28 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 18 December 2026 — Blink of an Eye
+
+Chapter 10: `https://openalice.org/lab/blink-of-an-eye-2026-12-18/`.
+The frozen Current / Sketch comparison explores full panel hide/restore, the
+blinking eye, contextual gear/sliders controls, stacked checkbox options and
+patent-holder selection across all five views. The application handoff is
+[draft PR #37](https://github.com/openalice-org/open-alice/pull/37), stacked on
+PR #33. The application diff excludes the comparison shell and retains Geo startup;
+the exact lab source archive retains its independent preview preferences.
+
+The full 2:25 recording is preserved as 1600 × 1306, 30fps H.264/AAC MP4 with
+fast-start metadata and audio. No trim or crop was applied. The original remains
+on its owner's Desktop. Source and snapshot SHA-256 hashes, plus the video hash,
+are in `assets/blink-of-an-eye-manifest-2026-12-18.json`. The public source archive
+contains the exact working source/data and frozen Current build, with dependency
+installation instructions and integration notes; no node_modules or Git metadata.
+
+The current export has counts but no individual patent arrays: 3,084 is not a
+verified distinct patent count. Periods select researchers, not patent dates.
+Motion hardening, data semantics and integration with current main remain draft
+work. Publication does not merge or deploy PR #37; earlier chapters remain intact.
+
 ## 12–13 December 2026 — Five Kinds of Failure
 
 Chapter 9: `https://openalice.org/lab/five-kinds-of-failure-2026-12-13/`.
