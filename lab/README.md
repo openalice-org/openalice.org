@@ -113,7 +113,7 @@ Share this chapter at `https://openalice.org/lab/cleaner-landing-page-2026-11-29
 
 The 1:52 walkthrough is a 1600-pixel-wide H.264/AAC MP4 with fast-start metadata. Source, a runnable build, original recording and design/integration notes are retained with the source-code link. Build command: `npm run build -- --base ./`. Earlier chapter articles and snapshot files are unchanged; no live-app code is altered.
 
-Follow-up: [arrival and country access #25](https://github.com/openalice-org/open-alice/issues/25), [domain/People/Papers exploration #26](https://github.com/openalice-org/open-alice/issues/26), [ranking and period motion #27](https://github.com/openalice-org/open-alice/issues/27).
+Follow-up: [country selection and reduced motion #25](https://github.com/openalice-org/open-alice/issues/25), [domain/People/Papers exploration #26](https://github.com/openalice-org/open-alice/issues/26), [ranking and period motion #27](https://github.com/openalice-org/open-alice/issues/27).
 
 ## 29 November 2026 — Researcher list
 
