@@ -1,6 +1,7 @@
 import test from 'node:test';
+import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
-import { readIssue, readIssues, issueSummary } from '../issue-status.js';
+import { readIssue, readIssues, issueSummary, overviewStatus } from '../issue-status.js';
 
 const url = 'https://github.com/openalice-org/open-alice/issues/21';
 const now = 1_000_000;
@@ -60,4 +61,42 @@ test('header and chapter copies share one request, including closed issues', asy
   assert.equal(results.size, 1);
   assert.equal(results.get(url).state, 'closed');
   assert.equal(issueSummary([...results.values()]), '1 closed');
+});
+
+test('live status overrides the dated overview in either direction', () => {
+  const snapshot = { recorded: 'open', checked: '2026-12-19' };
+  const closed = { state: 'closed', reason: 'not_planned' };
+  assert.deepEqual(overviewStatus(closed, snapshot), { state: 'closed', label: 'Not planned' });
+  assert.deepEqual(overviewStatus({ state: 'open' }, {
+    ...snapshot, recorded: 'closed', reason: 'not_planned',
+  }), { state: 'open', label: '' });
+});
+
+test('saved results, dated fallbacks and unverified issues stay distinguishable', () => {
+  const offline = { state: 'unknown', checkedAt: null, stale: true };
+  const snapshot = { recorded: 'closed', checked: '2026-12-19', reason: 'not_planned' };
+  assert.deepEqual(overviewStatus(offline, snapshot), {
+    state: 'closed', label: 'Not planned · As of 2026-12-19',
+  });
+  assert.deepEqual(overviewStatus(offline, {}), { state: 'unknown', label: '' });
+  assert.deepEqual(overviewStatus({ state: 'open', checkedAt: now, stale: true }, snapshot), {
+    state: 'open', label: 'Saved status',
+  });
+});
+
+test('each diary page has one row per issue, with open notes and closed history', () => {
+  const lab = new URL('../', import.meta.url);
+  const diary = readFileSync(new URL('index.html', lab), 'utf8');
+  const overview = diary.match(/<!-- issue-overview:start -->[\s\S]*?<!-- issue-overview:end -->/)[0];
+  const linked = text => [...text.matchAll(/<li data-issue="([^"]+)"/g)].map(match => match[1]);
+  const all = new Set(linked(diary.split('<main>')[1]));
+  assert.deepEqual(linked(overview).sort(), [...all].sort());
+  assert.match(overview, /<details data-group="open" open>/);
+  assert.match(overview, /<details data-group="closed">/);
+  const active = overview.match(/<details data-group="open" open>([\s\S]*?)<\/details>/)[1];
+  assert.equal((active.match(/<span class="issue-note">[^<]+<\/span>/g) || []).length, linked(active).length);
+  for (const [, slug] of diary.matchAll(/<article id="([^"]+)"/g)) {
+    const page = readFileSync(new URL(slug + '/index.html', lab), 'utf8');
+    assert.ok(page.includes(overview), slug);
+  }
 });

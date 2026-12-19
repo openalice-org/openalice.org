@@ -45,6 +45,7 @@
     .entry-issues ul { margin: 0; padding: 0; list-style: none; }
     .entry-issues li + li { margin-top: 4px; }
     .chapter-status { margin: -12px 0 24px; color: var(--muted); font-size: 13px; }
+    article:not(:has([data-issue])) .chapter-status { display: none; }
     .chapter-superseded { margin: -12px 0 24px; font-size: 13px; }
     .entry-issues li { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
     .issue-check { flex: 0 0 16px; width: 16px; height: 16px; border: 1px solid #92958e; border-radius: 2px; display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; margin-top: 3px; font: 13px/1 sans-serif; color: var(--muted); }
@@ -55,14 +56,17 @@
     .issue-refresh { border: 0; padding: 0; color: inherit; background: none; font: inherit; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; }
     .issue-refresh:disabled { opacity: .6; cursor: wait; }
     .issue-overview { margin-top: 24px; border-top: 1px solid var(--line); padding-top: 16px; }
+    .issue-overview > .issue-refresh { float: right; font-size: 12px; color: var(--muted); }
+    .issue-overview details + details { margin-top: 12px; }
     .issue-overview summary { cursor: pointer; font-size: 15px; width: fit-content; }
     .issue-overview summary:focus-visible { outline: 3px solid #42648b; outline-offset: 5px; }
-    .overview-status { margin-left: 12px; color: var(--muted); font-size: 12px; }
-    .issue-overview-body { padding-top: 4px; }
-    .issue-overview-group { padding-top: 16px; border-top: 1px dashed var(--line); }
-    .issue-overview-group h3 { font-family: inherit; font-size: 14px; font-weight: 500; }
-    .issue-overview-group .chapter-status { margin: 4px 0 8px; font-size: 12px; }
-    .issue-overview-group .chapter-superseded { margin: 4px 0 8px; }
+    .overview-count { margin-left: 6px; color: var(--muted); font: 13px ui-monospace, monospace; }
+    .issue-overview ul { margin: 10px 0 0 19px; padding: 0; list-style: none; font-size: 14px; }
+    .issue-overview li + li { margin-top: 6px; }
+    .issue-overview .issue-state:not(:empty) { margin-left: 8px; }
+    .issue-overview .issue-note { display: none; }
+    .issue-overview [data-group="open"] .issue-note { display: block; color: var(--muted); font-size: 13px; }
+    .issue-overview [data-group="open"] li + li { margin-top: 12px; }
     .entry-media { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
     .media-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 16px; overflow: hidden; background: white; }
     .expand-link { position: absolute; z-index: 2; top: 8px; right: 8px; display: grid; place-items: center; width: 32px; height: 32px; padding: 7px; color: var(--muted); background: #fafbf9e6; border: 0; border-radius: 6px; cursor: pointer; text-decoration: none; }
@@ -86,92 +90,32 @@
 <header>
   <h1><a class="brand" href="/lab/"><img src="../alice.png" alt="" width="60" height="60">Lab diary</a></h1>
   <!-- issue-overview:start -->
-  <details class="issue-overview">
-    <summary>Issues by chapter <span class="overview-status" aria-live="polite">7 linked issues · status not checked</span></summary>
-    <div class="issue-overview-body">
-      <p class="issue-sync">Open and closed issues, read from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#deep-ontology-2026-12-19">11. Deep Ontology</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
+  <section class="issue-overview" aria-label="Issues">
+    <button type="button" class="issue-refresh" aria-label="Refresh issue status from GitHub" hidden>Refresh</button>
+    <details data-group="open" open>
+      <summary>Open issues <span class="overview-count" aria-live="polite">2</span></summary>
+      <ul>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/21" data-recorded="open" data-checked="2026-12-19" data-reason=""><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">As of 2026-12-19</span><span class="issue-note">Why does a researcher with 13 papers have 11 tiles?</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/25" data-recorded="open" data-checked="2026-12-19" data-reason=""><a href="https://github.com/openalice-org/open-alice/issues/25">#25 · A calmer arrival and accessible country selection</a><span class="issue-state">As of 2026-12-19</span><span class="issue-note">One wave on arrival, with keyboard and touch access from the start.</span></li>
+      </ul>
+    </details>
+    <details data-group="closed">
+      <summary>Closed issues <span class="overview-count" aria-live="polite">5</span></summary>
+      <ul>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/22" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned"><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not planned · As of 2026-12-19</span><span class="issue-note">Keep the roster and discipline wheel in sync as you move from a region to a researcher.</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/23" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned"><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not planned · As of 2026-12-19</span><span class="issue-note">Show subject details on demand so the mosaic stays legible.</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/24" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned"><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not planned · As of 2026-12-19</span><span class="issue-note">Keep the selected researcher’s block in view when the profile opens.</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/26" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned"><a href="https://github.com/openalice-org/open-alice/issues/26">#26 · Domain exploration and People/Papers rankings</a><span class="issue-state">Not planned · As of 2026-12-19</span><span class="issue-note">Keep the selected measure when moving from a domain to the country ranking.</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/27" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned"><a href="https://github.com/openalice-org/open-alice/issues/27">#27 · Ranking and period-change animations</a><span class="issue-state">Not planned · As of 2026-12-19</span><span class="issue-note">Show how rankings change, then let the map rest.</span></li>
+      </ul>
+    </details>
+    <details data-group="unknown" hidden>
+      <summary>Status unavailable <span class="overview-count" aria-live="polite">0</span></summary>
+      <ul>
 
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#blink-of-an-eye-2026-12-18">10. Blink of an Eye</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#five-kinds-of-failure-2026-12-13">9. Five Kinds of Failure</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#less-chrome-2026-12-11">8. Coherent Chrome</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#alternative-death-star-dynamics-2026-12-06">7. Alternative Death Star Dynamics</a></h3>
-        <p class="chapter-status" aria-live="polite">4 linked issues · status not checked</p>
-
-        <ul>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/22"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/23"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/24"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/21"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">Not checked</span></li>
-</ul>
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#calmer-death-star-2026-12-03">6. Calmer death star</a></h3>
-        <p class="chapter-status" aria-live="polite">4 linked issues · status not checked</p>
-
-        <ul>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/22"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/22">#22 · Navigation and roster behaviour</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/23"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/23">#23 · Subject labels and metadata interactions</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/24"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/24">#24 · Focused researcher selection</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/21"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/21">#21 · Meaning of block area, tiles and colours — investigation</a><span class="issue-state">Not checked</span></li>
-</ul>
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#calmer-country-view-2026-12-02">5. Calmer country view</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#cleaner-landing-page-2026-11-29">4. Cleaner landing page</a></h3>
-        <p class="chapter-status" aria-live="polite">3 linked issues · status not checked</p>
-
-        <ul>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/25"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/25">#25 · A calmer arrival and accessible country selection</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/26"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/26">#26 · Domain exploration and People/Papers rankings</a><span class="issue-state">Not checked</span></li>
-<li data-issue="https://github.com/openalice-org/open-alice/issues/27"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/27">#27 · Ranking and period-change animations</a><span class="issue-state">Not checked</span></li>
-</ul>
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#researcher-list-2026-11-29">3. Single researcher in list view</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#researcher-view-2026-11-28">2. Single researcher in modal view</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#researcher-view-2026-11-22">1. Adding vector space to single researcher view</a></h3>
-        <p class="chapter-status" aria-live="polite">No linked issues</p>
-
-
-      </section>
-    </div>
-  </details>
+      </ul>
+    </details>
+  </section>
   <!-- issue-overview:end -->
 </header>
 <main>
@@ -201,9 +145,9 @@
     <nav class="entry-issues" aria-label="Cleaner landing page issues">
       <h3>Issues</h3>
       <ul>
-        <li data-issue="https://github.com/openalice-org/open-alice/issues/25"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/25">#25 · A calmer arrival and accessible country selection</a><span class="issue-state">Not checked</span></li>
-        <li data-issue="https://github.com/openalice-org/open-alice/issues/26"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/26">#26 · Domain exploration and People/Papers rankings</a><span class="issue-state">Not checked</span></li>
-        <li data-issue="https://github.com/openalice-org/open-alice/issues/27"><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/27">#27 · Ranking and period-change animations</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/25" data-recorded="open" data-checked="2026-12-19" data-note="One wave on arrival, with keyboard and touch access from the start."><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/25">#25 · A calmer arrival and accessible country selection</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/26" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned" data-note="Keep the selected measure when moving from a domain to the country ranking."><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/26">#26 · Domain exploration and People/Papers rankings</a><span class="issue-state">Not checked</span></li>
+        <li data-issue="https://github.com/openalice-org/open-alice/issues/27" data-recorded="closed" data-checked="2026-12-19" data-reason="not_planned" data-note="Show how rankings change, then let the map rest."><span class="issue-check" data-state="unknown" aria-label="Status not checked">−</span><a href="https://github.com/openalice-org/open-alice/issues/27">#27 · Ranking and period-change animations</a><span class="issue-state">Not checked</span></li>
       </ul>
       <p class="issue-sync">Read-only status from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
     </nav>
@@ -229,6 +173,6 @@
 
 </script>
 <script type="module" src="panel-expansion.js"></script>
-<script type="module" src="issue-status.js"></script>
+<script type="module" src="issue-status.js?v=2"></script>
 </body>
 </html>
