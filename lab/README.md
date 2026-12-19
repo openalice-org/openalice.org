@@ -34,6 +34,10 @@ and the original AAC audio. The browser tabs and surrounding margins are
 outside the crop. The source archive includes the comparison and frozen
 Current build. File checksums are in `assets/deep-ontology-manifest-2026-12-19.json`.
 
+[Two kinds of zero](assets/deep-ontology-companion-2026-12-19.mp4) is the
+1:22 companion film beneath the walkthrough. It uses English AI narration
+and optional captions to explain the country counts and field overlaps.
+
 ## 18 December 2026 — Blink of an Eye
 
 Chapter 10: `https://openalice.org/lab/blink-of-an-eye-2026-12-18/`.
