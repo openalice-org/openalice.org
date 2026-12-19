@@ -10,9 +10,14 @@ Implementation PRs are linked separately below the media. They are reviewable co
 
 Assign each new article a stable `data-chapter` number and use the same number in its heading. Numbers increase from oldest to newest; do not renumber earlier chapters. Same-day chapters have distinct numbers. Regenerate all chapter pages after changing shared diary markup or styling.
 
-The expandable “Issues by chapter” header groups all linked issues, open and closed, newest chapter first. It is generated from the article lists, so links have only one editorial source. A single read per unique issue updates both the header and local checklist.
+The header lists each linked issue once. Open issues show a short editorial
+note, and closed issues start collapsed. The generator reads the canonical
+links from the chapter lists. Put a short `data-note` on one occurrence of
+each link, with the verified `data-recorded` state, `data-checked` date
+and optional `data-reason` for the offline view. One GitHub request per
+unique issue updates both the header and local checklists.
 
-Link follow-up issues using `li[data-issue]` with a canonical public GitHub issue URL. `issue-status.js` reads GitHub's public API with GET requests only. It displays open/closed boxes, distinguishes closures marked not planned, and never changes issue state. GitHub is authoritative. Session caching lasts five minutes; Refresh status bypasses it. Offline, blocked or rate-limited requests show unavailable status, or explicitly labelled saved status. With JavaScript disabled, issue links still work and the page makes no live-status claim.
+Link follow-up issues using `li[data-issue]` with a canonical public GitHub issue URL. `issue-status.js` reads GitHub's public API with GET requests only. The local checklists distinguish closures marked not planned. Session caching lasts five minutes. Refresh bypasses it. If GitHub is unavailable, the header shows a saved status or a dated snapshot. Links without either appear under Status unavailable. With JavaScript disabled, the dated links still work.
 
 Issue completion does not mean a sketch is superseded. Only after an explicit editorial decision, add `data-superseded-by="later-chapter-slug"` to the older article and regenerate the pages. The generator inserts a visible successor link in the diary and the standalone page and rejects missing or earlier targets. No chapters have been marked superseded yet. Closed issues remain visible in superseded chapters.
 

@@ -36,36 +36,50 @@ def sync_chapter_metadata(diary):
 
 
 def sync_issue_overview(diary):
-    """Derive the header overview from chapter lists, never a second issue registry."""
-    articles = re.findall(r'  <article id="([^"]+)"[^>]*>.*?  </article>', diary, re.S)
-    blocks = [re.search(r'  <article id="' + re.escape(slug) + r'"[^>]*>.*?  </article>', diary, re.S).group() for slug in articles]
-    blocks.sort(key=lambda block: int(re.search(r'data-chapter="(\d+)"', block).group(1)), reverse=True)
-    groups = []
-    urls = set()
-    for block in blocks:
-        slug = re.search(r'<article id="([^"]+)"', block).group(1)
-        heading = re.search(r'<h2><a[^>]*>(.*?)</a></h2>', block, re.S).group(1)
-        rows = re.findall(r'<li data-issue="[^"]+">.*?</li>', block, re.S)
-        urls.update(re.findall(r'data-issue="([^"]+)"', ''.join(rows)))
-        status = f'{len(rows)} linked issues · status not checked' if rows else 'No linked issues'
-        content = '<ul>\n' + '\n'.join(rows) + '\n</ul>' if rows else ''
-        successor = re.search(r'<p class="chapter-superseded">.*?</p>', block, re.S)
-        groups.append(f'''      <section class="issue-overview-group entry-issues">
-        <h3><a href="/lab/#{slug}">{heading}</a></h3>
-        <p class="chapter-status" aria-live="polite">{status}</p>
-        {successor.group() if successor else ''}
-        {content}
-      </section>''')
+    """List each chapter-linked issue once, with a dated fallback for offline readers."""
+    rows = {}
+    for article in re.findall(r'  <article [^>]+>.*?  </article>', diary, re.S):
+        for url, attrs, body in re.findall(r'<li data-issue="([^"]+)"([^>]*)>(.*?)</li>', article, re.S):
+            if url in rows and 'data-note=' not in attrs:
+                continue
+            link = re.search(r'<a [^>]*>.*?</a>', body, re.S).group()
+            values = dict(re.findall(r'data-([a-z-]+)="([^"]*)"', attrs))
+            rows[url] = (link, values)
+
+    groups = {'open': [], 'closed': [], 'unknown': []}
+    for url, (link, values) in rows.items():
+        state = values.get('recorded', 'unknown')
+        date = values.get('checked', '')
+        if state != 'unknown' and not date:
+            raise ValueError(f"Missing issue status date for {url}")
+        note = values.get('note', '')
+        reason = values.get('reason', '')
+        label = 'Not planned · ' if reason == 'not_planned' else ''
+        label += f'As of {date}' if date else 'Status not checked'
+        groups[state].append(
+            f'        <li data-issue="{url}" data-recorded="{state}" data-checked="{date}" data-reason="{reason}">'
+            f'{link}<span class="issue-state">{label}</span>'
+            f'<span class="issue-note">{note}</span></li>'
+        )
+
+    sections = []
+    for state, title in [('open', 'Open issues'), ('closed', 'Closed issues'), ('unknown', 'Status unavailable')]:
+        items = groups[state]
+        attrs = ' open' if state == 'open' else ''
+        if not items and state == 'unknown':
+            attrs += ' hidden'
+        sections.append(f'''    <details data-group="{state}"{attrs}>
+      <summary>{title} <span class="overview-count" aria-live="polite">{len(items)}</span></summary>
+      <ul>
+{chr(10).join(items)}
+      </ul>
+    </details>''')
     overview = f'''  <!-- issue-overview:start -->
-  <details class="issue-overview">
-    <summary>Issues by chapter <span class="overview-status" aria-live="polite">{len(urls)} linked issues · status not checked</span></summary>
-    <div class="issue-overview-body">
-      <p class="issue-sync">Open and closed issues, read from GitHub. <button type="button" class="issue-refresh" hidden>Refresh status</button></p>
-{chr(10).join(groups)}
-    </div>
-  </details>
+  <section class="issue-overview" aria-label="Issues">
+    <button type="button" class="issue-refresh" aria-label="Refresh issue status from GitHub" hidden>Refresh</button>
+{chr(10).join(sections)}
+  </section>
   <!-- issue-overview:end -->'''
-    overview = '\n'.join(line.rstrip() for line in overview.splitlines())
     pattern = r'  <!-- issue-overview:start -->.*?  <!-- issue-overview:end -->'
     if re.search(pattern, diary, re.S):
         return re.sub(pattern, lambda _: overview, diary, count=1, flags=re.S)

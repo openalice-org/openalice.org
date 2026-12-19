@@ -66,6 +66,34 @@ export async function readIssues(urls, options = {}) {
   return new Map(await Promise.all(unique.map(async url => [url, await readIssue(url, options)])));
 }
 
+// The last published status is only a fallback, always shown with its date.
+export function overviewStatus(result, data) {
+  const snapshot = result.state === 'unknown' && data.checked && ['open', 'closed'].includes(data.recorded);
+  const state = snapshot ? data.recorded : result.state;
+  const reason = snapshot ? data.reason : result.reason;
+  const labels = [];
+  if (state === 'closed' && reason === 'not_planned') labels.push('Not planned');
+  if (snapshot) labels.push(`As of ${data.checked}`);
+  else if (result.stale && result.checkedAt) labels.push('Saved status');
+  return { state, label: labels.join(' · ') };
+}
+
+function updateOverview(overview, results) {
+  // Keep the disclosure elements mounted so a refresh preserves the reader's choices.
+  const groups = [...overview.querySelectorAll('details[data-group]')];
+  for (const row of overview.querySelectorAll('[data-issue]')) {
+    const { state, label } = overviewStatus(results.get(row.dataset.issue), row.dataset);
+    row.querySelector('.issue-state').textContent = label;
+    const list = groups.find(group => group.dataset.group === state).querySelector('ul');
+    if (row.parentElement !== list) list.append(row);
+  }
+  for (const group of groups) {
+    const count = group.querySelectorAll('[data-issue]').length;
+    group.querySelector('.overview-count').textContent = count;
+    group.hidden = !count && group.dataset.group === 'unknown';
+  }
+}
+
 let refreshing = false;
 export async function refreshAll(root, force = false, storage = null) {
   if (refreshing) return;
@@ -75,13 +103,15 @@ export async function refreshAll(root, force = false, storage = null) {
   buttons.forEach(button => { button.disabled = true; });
   try {
     const results = await readIssues(rows.map(row => row.dataset.issue), { storage, force });
-    rows.forEach(row => displayIssue(row, results.get(row.dataset.issue)));
-    for (const group of root.querySelectorAll('article[data-chapter], .issue-overview-group')) {
+    const overview = root.querySelector('.issue-overview');
+    if (overview) updateOverview(overview, results);
+    for (const row of root.querySelectorAll('article [data-issue]')) {
+      displayIssue(row, results.get(row.dataset.issue));
+    }
+    for (const group of root.querySelectorAll('article[data-chapter]')) {
       const urls = [...new Set([...group.querySelectorAll('[data-issue]')].map(row => row.dataset.issue))];
       group.querySelector('.chapter-status').textContent = issueSummary(urls.map(url => results.get(url)));
     }
-    const overview = root.querySelector('.overview-status');
-    if (overview) overview.textContent = issueSummary([...results.values()]);
   } finally {
     buttons.forEach(button => { button.disabled = false; });
     refreshing = false;
