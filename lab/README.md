@@ -18,6 +18,22 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 19 December 2026 — Deep Ontology
+
+[Chapter 11](https://openalice.org/lab/deep-ontology-2026-12-19/) pairs the finished
+Sketch from chapter 10 with a new comparison of subjects, time and cross-field
+layers. The separate [application draft #38](https://github.com/openalice-org/open-alice/pull/38)
+is stacked on #37. Publishing this chapter leaves the live map unchanged.
+
+The Quantum layers use dated title matches. Photonics, Nanofabrication,
+overlaps and Sensing subdomains are simulated. The recording predates the
+demo labels and aliases used for shared profiles in the published Sketch.
+
+The full 5:23 walkthrough keeps the application viewport at 2144 × 1950
+and the original AAC audio. The browser tabs and surrounding margins are
+outside the crop. The source archive includes the comparison and frozen
+Current build. File checksums are in `assets/deep-ontology-manifest-2026-12-19.json`.
+
 ## 18 December 2026 — Blink of an Eye
 
 Chapter 10: `https://openalice.org/lab/blink-of-an-eye-2026-12-18/`.
