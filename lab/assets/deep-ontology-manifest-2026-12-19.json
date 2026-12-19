@@ -424,5 +424,15 @@
   "poster_sha256": "30228b0723d0b4feff82603b2c7434e3cf742d83569c680c1b70da6aefdb7c0d",
   "video_duration_seconds": 323.133333,
   "application_pr": "https://github.com/openalice-org/open-alice/pull/38",
-  "application_commit": "a4b32aa978f079e8ea36f60236f4aa4958dbabc2"
+  "application_commit": "a4b32aa978f079e8ea36f60236f4aa4958dbabc2",
+  "companion": {
+    "title": "Two kinds of zero",
+    "duration_seconds": 82.4,
+    "narration": "AI-generated, English",
+    "files_sha256": {
+      "deep-ontology-companion-2026-12-19.jpg": "f10ac3ab642bacdf31ec6453d287679eb205781078376037431c2b6ea299fc43",
+      "deep-ontology-companion-2026-12-19.mp4": "dc215ce412cf0b272ddc3c639279ca8d94acf1e03e74f2e0f6e22968d7ea1753",
+      "deep-ontology-companion-2026-12-19.vtt": "27c1e48772250234436597c6d2ade3dc0baa8212227175c90af08c655753e1af"
+    }
+  }
 }
