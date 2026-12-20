@@ -23,6 +23,31 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 20 December 2026 — Follow the Money
+
+[Chapter 12](https://openalice.org/lab/follow-the-money-2026-12-20/) follows
+research funding from the Quantum map to individual projects. **Current** is
+the frozen Sketch from chapter 11. **Sketch** adds a funding layer, a treemap
+and project timelines. [Application draft #43](https://github.com/openalice-org/open-alice/pull/43)
+builds on #38. The live map stays unchanged.
+
+In Sweden, look up **The European PILOT** in both sources. KTH receives a
+share of the CORDIS grant and administers a separate Swecris award. For
+CORDIS, publication links and author affiliations let us follow papers
+and citations. [Issue #42](https://github.com/openalice-org/open-alice/issues/42)
+tracks the missing grant-to-paper evidence for Swecris. Photonics and
+Nanofabrication still use simulated data.
+
+The [interaction walkthrough](assets/follow-the-money-walkthrough-2026-12-20.mp4)
+keeps the full 2:55 recording and original AAC audio, cropped to the
+2096 × 1602 application viewport. The [backend and data film](assets/follow-the-money-companion-2026-12-20.mp4)
+runs 4:49 with English AI narration. Both have optional English captions.
+
+The [source archive](assets/follow-the-money-source-2026-12-20.tar.gz)
+contains the comparison, frozen baseline and data notes.
+The [manifest](assets/follow-the-money-manifest-2026-12-20.json)
+records file checksums and the application commit.
+
 ## 19 December 2026 — Deep Ontology
 
 [Chapter 11](https://openalice.org/lab/deep-ontology-2026-12-19/) pairs the finished
