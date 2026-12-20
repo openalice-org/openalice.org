@@ -1,0 +1,308 @@
+WEBVTT
+
+00:00.580 --> 00:04.040
+Hi Miguel. Here’s a puzzle from OpenAlice.
+
+00:04.185 --> 00:08.216
+The European PILOT appears
+in both CORDIS and Swecris.
+
+00:08.228 --> 00:10.125
+Both records mention KTH.
+
+00:10.270 --> 00:14.210
+Would you merge them? Look at what
+each amount actually measures.
+
+00:15.057 --> 00:18.900
+CORDIS reports almost fifteen million
+euros for the whole consortium.
+
+00:19.045 --> 00:26.025
+Of that amount, the EU
+allocated 243,500 euros to KTH.
+
+00:26.170 --> 00:30.253
+Swecris records a separate
+Swedish grant administered by KTH.
+
+00:30.265 --> 00:33.550
+We keep both identifiers
+and both currencies.
+
+00:34.390 --> 00:37.034
+The prototype builds a snapshot offline.
+
+00:37.046 --> 00:41.130
+It reads European project archives
+and Sweden’s grant register.
+
+00:41.275 --> 00:43.783
+We check the amounts
+against the source records,
+
+00:43.795 --> 00:46.415
+then write a compact
+index for the browser.
+
+00:46.560 --> 00:50.563
+Each project key points
+to one of 256 files.
+
+00:50.575 --> 00:53.140
+The browser loads the details on demand.
+
+00:53.973 --> 00:55.866
+Of the European projects we kept,
+
+00:55.878 --> 01:00.233
+1,002 share a publication
+identifier with our quantum corpus.
+
+01:00.378 --> 01:05.998
+On the Swedish side, 3,080 grants have
+a researcher we can identify by ORCID.
+
+01:06.143 --> 01:08.811
+The index also keeps
+candidates for review.
+
+01:08.823 --> 01:11.603
+A keyword hit alone proves neither link.
+
+01:12.432 --> 01:15.257
+Follow the European
+PILOT through the build.
+
+01:15.269 --> 01:18.612
+Its CORDIS publication
+record gives us this DOI.
+
+01:18.757 --> 01:23.047
+We normalize it and find
+the same DOI in the corpus.
+
+01:23.059 --> 01:25.897
+It identifies a paper
+on processor simulation.
+
+01:26.042 --> 01:30.718
+OpenAlex supplies the author
+affiliations and yearly citation counts.
+
+01:30.730 --> 01:32.914
+This paper lists KTH.
+
+01:33.765 --> 01:36.585
+Here’s why we keep the links
+and the papers separate.
+
+01:36.730 --> 01:38.573
+In the New Nordics computing portfolio,
+
+01:38.585 --> 01:44.190
+there are 185 links between projects
+and papers published in 2020.
+
+01:44.335 --> 01:47.424
+Fourteen papers appear
+on more than one project.
+
+01:47.436 --> 01:51.955
+Count each DOI once,
+and we get 169 papers.
+
+01:52.807 --> 01:57.067
+Take this physics project. A
+Croatian institute coordinates it.
+
+01:57.212 --> 01:59.171
+The University of Copenhagen participates,
+
+01:59.183 --> 02:02.832
+so the project qualifies
+for the New Nordics selection.
+
+02:02.977 --> 02:06.531
+Grouping papers by coordinator
+used to put Croatia on the map.
+
+02:06.543 --> 02:09.237
+Now we read the affiliations
+on each paper.
+
+02:10.057 --> 02:14.075
+One of those papers has four
+distinct institutions in the region.
+
+02:14.087 --> 02:17.997
+Together they share one
+paper and 87 dated citations.
+
+02:18.142 --> 02:20.583
+Each gets a quarter of the area.
+
+02:20.595 --> 02:25.042
+That’s a weight of 21.75
+citations per institution.
+
+02:25.187 --> 02:27.819
+If several selected
+projects share a paper,
+
+02:27.831 --> 02:30.086
+we also divide across those projects.
+
+02:30.098 --> 02:32.087
+The total stays the same.
+
+02:32.932 --> 02:39.752
+Across all domains, the regional project
+list contains 2,726 distinct papers.
+
+02:39.897 --> 02:44.957
+We can place 2,646 of them
+at a tracked institution in the region.
+
+02:45.102 --> 02:47.133
+The other 80 stay in the list.
+
+02:47.145 --> 02:49.922
+We leave them off the map
+instead of guessing an address.
+
+02:50.765 --> 02:53.491
+The year filter selects
+papers by publication year.
+
+02:53.503 --> 02:57.505
+A paper from 2016 can
+earn citations later.
+
+02:57.650 --> 03:00.554
+We add the yearly counts in the snapshot,
+
+03:00.566 --> 03:02.853
+including citations
+after the project ends.
+
+03:02.998 --> 03:08.371
+For 120 papers, those counts differ
+from the lifetime total in OpenAlex.
+
+03:08.383 --> 03:09.978
+We keep both values.
+
+03:10.807 --> 03:13.151
+Back to the Swedish PILOT grant.
+
+03:13.163 --> 03:15.115
+Swecris names a principal investigator,
+
+03:15.127 --> 03:19.547
+and an exact ORCID match identifies
+that person in the corpus.
+
+03:19.692 --> 03:21.463
+We can show the project lead.
+
+03:21.475 --> 03:23.952
+We can also find papers
+by that researcher.
+
+03:24.097 --> 03:28.197
+What we still need is evidence that a
+particular paper acknowledges this grant.
+
+03:29.057 --> 03:31.534
+The domain colours also
+depend on the source.
+
+03:31.546 --> 03:34.757
+For CORDIS we use the subject
+mix of linked papers.
+
+03:34.902 --> 03:38.178
+For Swecris we use the research
+profiles of the matched people.
+
+03:38.190 --> 03:40.682
+That gives us an estimate of the topic.
+
+03:40.827 --> 03:43.631
+Green means that communication
+is the leading domain.
+
+03:43.643 --> 03:47.967
+The exact share of the budget
+spent on that topic is unknown.
+
+03:48.807 --> 03:51.877
+Look at KTH’s communication
+grants in Swecris.
+
+03:51.889 --> 03:57.627
+We have 169 funded projects
+and 53 identified researchers.
+
+03:57.772 --> 04:01.025
+Of those researchers, 29
+appear on multiple projects
+
+04:01.037 --> 04:03.221
+whose dates overlap by calendar year.
+
+04:03.366 --> 04:06.199
+A paper from that year
+could fit several grants.
+
+04:06.211 --> 04:08.729
+Assigning it to all of them would also
+
+04:08.741 --> 04:10.738
+spread its citations
+across unverified links.
+
+04:11.598 --> 04:14.408
+Miguel, could you start
+with those KTH grants?
+
+04:14.420 --> 04:17.230
+Look for a funder and an award number
+
+04:17.242 --> 04:19.458
+in the paper’s metadata
+or acknowledgements.
+
+04:19.603 --> 04:21.780
+Match the pair against Swecris.
+
+04:21.792 --> 04:23.530
+Keep ambiguous references separate,
+
+04:23.542 --> 04:27.143
+and save the evidence
+for each confirmed link.
+
+04:27.288 --> 04:30.286
+Report how many grants
+and distinct papers you can verify.
+
+04:30.298 --> 04:33.708
+Include a paper that names
+several grants if you find one.
+
+04:34.557 --> 04:36.803
+That’s the question in issue 42.
+
+04:36.815 --> 04:41.217
+A few examples we can trace back to the
+source will help us judge the coverage.
+
+04:41.362 --> 04:44.973
+Until then, Swecris can
+tell us who led the grant.
+
+04:44.985 --> 04:47.622
+Its publication and citation
+counts remain unknown.

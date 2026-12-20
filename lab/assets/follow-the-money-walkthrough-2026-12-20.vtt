@@ -1,0 +1,121 @@
+WEBVTT
+
+00:00.080 --> 00:04.900
+Okay, so it's Sunday, 20th of December,
+
+00:06.000 --> 00:11.100
+and I'm playing around with funding.
+
+00:12.650 --> 00:15.800
+You'll see here
+
+00:17.650 --> 00:21.200
+that I can do these things here.
+
+00:26.450 --> 00:30.950
+I can go into subdomains
+
+00:30.980 --> 00:33.460
+and see where the funding went.
+
+00:35.300 --> 00:37.420
+I have two databases.
+
+00:37.500 --> 00:39.410
+This isn't even mock data.
+
+00:39.460 --> 00:42.920
+This is actually the real stuff.
+
+00:43.680 --> 00:47.490
+Then I also have this new
+
+00:48.570 --> 00:51.000
+Projects view
+
+00:52.380 --> 00:56.450
+where, again, let's go up a notch.
+
+00:56.980 --> 00:58.470
+Quantum.
+
+00:58.510 --> 01:04.260
+I have this treemap I can dive into.
+
+01:06.150 --> 01:09.130
+And for Sweden, at least,
+
+01:09.470 --> 01:14.290
+I can also select Swecris.
+
+01:14.340 --> 01:17.280
+That's only a Swedish data source,
+
+01:18.990 --> 01:21.880
+so it's only available for Sweden.
+
+01:24.180 --> 01:27.830
+CORDIS is for
+
+01:27.880 --> 01:31.300
+all of New Nordics.
+
+01:32.810 --> 01:36.630
+This is obviously not available
+for Photonics and Nanofabrication,
+
+01:36.680 --> 01:41.090
+since those are mocked datasets.
+
+01:41.710 --> 01:44.630
+Go up to New Nordics again.
+
+01:44.930 --> 01:50.640
+And then I can switch to this view,
+
+01:50.980 --> 01:54.940
+where I've got a number
+of different projects.
+
+01:55.790 --> 01:59.600
+I can look at them in different ways,
+like so.
+
+02:00.480 --> 02:03.250
+I can click into them
+
+02:04.690 --> 02:08.800
+and I can click out project details.
+
+02:10.380 --> 02:15.610
+You'll notice how this time picker
+is changing
+
+02:16.110 --> 02:21.020
+depending on what data is available.
+
+02:23.180 --> 02:26.490
+So, yeah, I think that's it.
+
+02:27.190 --> 02:29.800
+And actually, man, I think
+this is probably…
+
+02:29.850 --> 02:32.250
+If we do this, if we build this,
+
+02:32.680 --> 02:35.910
+which is pretty much already built…
+
+02:41.090 --> 02:44.050
+That's, I think, Alice 1.0.
+
+02:44.490 --> 02:48.000
+It's the last missing piece of the puzzle.
+
+02:48.460 --> 02:50.870
+I'm pretty happy with this.
+
+02:51.540 --> 02:54.420
+Looking forward to seeing
+what you're thinking.
