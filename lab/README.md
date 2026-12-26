@@ -23,6 +23,21 @@ Issue completion does not mean a sketch is superseded. Only after an explicit ed
 
 Validation: `node --test lab/tests/issue-status.test.mjs`. Generate each chapter with `python3 lab/build_chapter.py <slug>`.
 
+## 26 December 2026 — Tracing the roots of spinouts
+
+[Chapter 13](https://openalice.org/lab/tracing-the-roots-of-spinouts-2026-12-26/)
+compares two editions of the map in [chapter 9 of the Qstreams report](https://prenovation.org/qstreams-report/#section9).
+**Before** preserves the original map and its 35 organisations. **After**
+opens the revised map. Under Connections, follow QET Sweden and
+Intermodulation Products to the 34 papers that Per Delsing and
+David B. Haviland published together.
+
+The [standalone comparison](assets/tracing-the-roots-of-spinouts-2026-12-26/index.html)
+contains both snapshots and their assets. Add `?view=before` to open the
+earlier map first. The [walkthrough](assets/tracing-the-roots-of-spinouts-walkthrough-2026-12-26.mp4)
+keeps the full 2:52 recording and original audio, with optional English
+[captions](assets/tracing-the-roots-of-spinouts-walkthrough-2026-12-26.vtt).
+
 ## 20 December 2026 — Follow the Money
 
 [Chapter 12](https://openalice.org/lab/follow-the-money-2026-12-20/) follows
